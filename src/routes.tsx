@@ -1,5 +1,6 @@
 import Dashboard from './pages/Dashboard';
 import FabricInventory from './pages/FabricInventory';
+import Customers from './pages/Customers';
 import AIRecommendations from './pages/AIRecommendations';
 import ProductionTracking from './pages/ProductionTracking';
 import WeeklyReports from './pages/WeeklyReports';
@@ -24,6 +25,11 @@ const routes: RouteConfig[] = [
     name: 'Fabric Inventory',
     path: '/inventory',
     element: <FabricInventory />
+  },
+  {
+    name: 'Customers',
+    path: '/customers',
+    element: <Customers />
   },
   {
     name: 'AI Recommendations',

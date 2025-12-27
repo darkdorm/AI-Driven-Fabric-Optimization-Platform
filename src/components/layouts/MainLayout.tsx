@@ -5,6 +5,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { 
   LayoutDashboard, 
   Package, 
+  Users,
   Sparkles, 
   ClipboardList, 
   BarChart3, 
@@ -24,6 +25,7 @@ interface MainLayoutProps {
 const navigation = [
   { name: 'Dashboard', href: '/', icon: LayoutDashboard },
   { name: 'Fabric Inventory', href: '/inventory', icon: Package },
+  { name: 'Customers', href: '/customers', icon: Users },
   { name: 'AI Recommendations', href: '/recommendations', icon: Sparkles },
   { name: 'Production Tracking', href: '/production', icon: ClipboardList },
   { name: 'Weekly Reports', href: '/reports', icon: BarChart3 },

@@ -6,6 +6,8 @@ import type {
   ProductionRecord,
   WeeklyReport,
   DashboardStats,
+  CustomerMeasurement,
+  Order,
 } from '@/types/types';
 
 // Profile APIs
@@ -223,4 +225,124 @@ export const getDashboardStats = async (userId: string): Promise<DashboardStats>
     fabricSaved,
     costReduction,
   };
+};
+
+// Customer Measurement APIs
+export const getCustomerMeasurements = async (userId: string): Promise<CustomerMeasurement[]> => {
+  const { data, error } = await supabase
+    .from('customer_measurements')
+    .select('*')
+    .eq('user_id', userId)
+    .order('customer_name', { ascending: true });
+
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const getCustomerMeasurementById = async (customerId: string): Promise<CustomerMeasurement | null> => {
+  const { data, error } = await supabase
+    .from('customer_measurements')
+    .select('*')
+    .eq('id', customerId)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+};
+
+export const createCustomerMeasurement = async (
+  measurement: Omit<CustomerMeasurement, 'id' | 'created_at' | 'updated_at'>
+): Promise<CustomerMeasurement | null> => {
+  const { data, error } = await supabase
+    .from('customer_measurements')
+    .insert(measurement)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+};
+
+export const updateCustomerMeasurement = async (
+  customerId: string,
+  updates: Partial<CustomerMeasurement>
+): Promise<CustomerMeasurement | null> => {
+  const { data, error } = await supabase
+    .from('customer_measurements')
+    .update({ ...updates, updated_at: new Date().toISOString() })
+    .eq('id', customerId)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+};
+
+export const deleteCustomerMeasurement = async (customerId: string): Promise<void> => {
+  const { error } = await supabase
+    .from('customer_measurements')
+    .delete()
+    .eq('id', customerId);
+
+  if (error) throw error;
+};
+
+// Order APIs
+export const getOrders = async (userId: string): Promise<Order[]> => {
+  const { data, error } = await supabase
+    .from('orders')
+    .select('*')
+    .eq('user_id', userId)
+    .order('order_date', { ascending: false });
+
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const getOrderById = async (orderId: string): Promise<Order | null> => {
+  const { data, error } = await supabase
+    .from('orders')
+    .select('*')
+    .eq('id', orderId)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+};
+
+export const createOrder = async (
+  order: Omit<Order, 'id' | 'created_at' | 'updated_at'>
+): Promise<Order | null> => {
+  const { data, error } = await supabase
+    .from('orders')
+    .insert(order)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+};
+
+export const updateOrder = async (
+  orderId: string,
+  updates: Partial<Order>
+): Promise<Order | null> => {
+  const { data, error } = await supabase
+    .from('orders')
+    .update({ ...updates, updated_at: new Date().toISOString() })
+    .eq('id', orderId)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+};
+
+export const deleteOrder = async (orderId: string): Promise<void> => {
+  const { error } = await supabase
+    .from('orders')
+    .delete()
+    .eq('id', orderId);
+
+  if (error) throw error;
 };

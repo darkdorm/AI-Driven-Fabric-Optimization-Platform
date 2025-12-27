@@ -105,3 +105,54 @@ export interface DashboardStats {
   fabricSaved: number;
   costReduction: number;
 }
+
+export interface CustomerMeasurement {
+  id: string;
+  user_id: string;
+  customer_name: string;
+  phone: string | null;
+  email: string | null;
+  
+  // Body measurements in centimeters
+  bust_cm: number | null;
+  waist_cm: number | null;
+  hips_cm: number | null;
+  shoulder_width_cm: number | null;
+  sleeve_length_cm: number | null;
+  arm_hole_cm: number | null;
+  neck_cm: number | null;
+  
+  // Length measurements
+  kurti_length_cm: number | null;
+  blouse_length_cm: number | null;
+  dress_length_cm: number | null;
+  skirt_length_cm: number | null;
+  
+  // Additional measurements
+  front_neck_depth_cm: number | null;
+  back_neck_depth_cm: number | null;
+  wrist_cm: number | null;
+  
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Order {
+  id: string;
+  user_id: string;
+  customer_id: string;
+  garment_template_id: string;
+  fabric_id: string | null;
+  garment_type: string;
+  quantity: number;
+  status: string;
+  design_notes: string | null;
+  color_preference: string | null;
+  pattern_preference: string | null;
+  order_date: string;
+  due_date: string | null;
+  completion_date: string | null;
+  created_at: string;
+  updated_at: string;
+}
