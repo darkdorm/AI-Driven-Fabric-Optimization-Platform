@@ -46,11 +46,11 @@ An intelligent web-based system designed for the fashion and tailoring industry 
   - Casual Dress → customizable based on design
   - Additional models as needed
 - Side menu display on dashboard for easy reference with visual dress images
-- Each dress model displayed with representative image showing:\n  - Chudidar dress set image
+- Each dress model displayed with representative image showing:
+  - Chudidar dress set image
   - Frock dress set image
   - Blouse dress set image
-  - Kids Dresses image
-  - Kurtis image
+  - Kids Dresses image\n  - Kurtis image
   - Casual Dress image
 - Editable fabric quantity requirements for each model
 - Support for adding new dress models with custom fabric requirements and images
@@ -59,9 +59,9 @@ An intelligent web-based system designed for the fashion and tailoring industry 
 - Automatic fabric quantity updates after each stitching operation
 - Real-time calculation of:
   - Total fabric available
-  - Fabric consumed\n  - Remaining fabric
-- Instant inventory recalculation upon fabric usage entry
-- Historical tracking of fabric consumption patterns
+  - Fabric consumed
+  - Remaining fabric
+- Instant inventory recalculation upon fabric usage entry\n- Historical tracking of fabric consumption patterns
 \n### 3.5 Automatic Comparison with Dress Models\n- Continuous comparison between available fabric and dress model requirements
 - Game-style feedback system:
   - 'You still need X meters to create [dress model]' when fabric is insufficient
@@ -115,27 +115,24 @@ An intelligent web-based system designed for the fashion and tailoring industry 
   - Dress set images for Chudidar, Frock, Blouse, Kids Dresses, Kurtis, and Casual Dress
 - Main dashboard showing:
   - Total fabric available (by color and type)
-  - Fabric used
-  - Remaining fabric
+  - Fabric used\n  - Remaining fabric
   - Waste & excess cloth balance
-  - 'Still needed fabric' indicator for each dress model
-  - 'Possible to create' indicator when fabric is sufficient
-- Visual display of fabric inventory status
-- Customer measurement database overview
-- Usage trends and waste reduction statistics
+  - 'Still needed fabric' indicator for each dress model\n  - 'Possible to create' indicator when fabric is sufficient\n- Visual display of fabric inventory status
+- Customer measurement database overview\n- Usage trends and waste reduction statistics
 - Cost savings and sustainability metrics
 - Weekly/monthly performance reports
-- Popular dress type analytics
-\n## 4. Technical Implementation\n
-### 4.1 Frontend Technologies
+- Popular dress type analytics\n
+## 4. Technical Implementation
+\n### 4.1 Frontend Technologies
 - HTML, CSS, JavaScript
-- Bootstrap or Tailwind CSS for responsive design\n
-### 4.2 Backend Technologies
+- Bootstrap or Tailwind CSS for responsive design
+\n### 4.2 Backend Technologies
 - Python with Flask or Django framework
 
-### 4.3 Database\n- MySQL or PostgreSQL for data storage
-
-### 4.4 AI & Optimization\n- Python libraries: NumPy, Pandas
+### 4.3 Database
+- MySQL or PostgreSQL for data storage\n
+### 4.4 AI & Optimization
+- Python libraries: NumPy, Pandas
 - Rule-based logic for fabric optimization
 - Optional: Machine Learning algorithms for future enhancements
 
@@ -143,12 +140,7 @@ An intelligent web-based system designed for the fashion and tailoring industry 
 - Tailoring centers and workshops
 - Fashion boutiques
 - Apparel manufacturing units
-- Fashion training institutes
-- Sustainable fashion startups
-
+- Fashion training institutes\n- Sustainable fashion startups\n
 ## 6. Design Style
-- Color scheme: Professional green and blue tones representing sustainability and innovation, with white backgrounds for clean data presentation
-- Layout: Dashboard-style interface with card-based sections for inventory, customer measurements, recommendations, and analytics; sidebar navigation displaying predefined dress models with visual images and fabric requirements; main dashboard with real-time fabric status indicators and game-style feedback messages
-- Visual elements: Modern flat design with clear data visualization charts, progress indicators for fabric usage, color-coded waste fabric inventory, body measurement input forms with visual guides, dress model image gallery in sidebar showing Chudidar, Frock, Blouse, Kids Dresses, Kurtis, and Casual Dress, and intuitive icons for fabric types and garment categories
-- Typography: Clean sans-serif fonts ensuring readability for data-heavy interfaces
-- Interactive components: Smooth transitions for data updates, hover effects on fabric cards and dress images, real-time 'still needed' and 'can create' status badges, measurement input validation, and clear call-to-action buttons for approval workflows
+- Color scheme: Elegant gradient combinations featuring soft rose pink, lavender purple, mint green, and coral tones with pearl white backgrounds; accent colors include gold and champagne for premium feel\n- Layout: Modern dashboard with flowing card-based sections featuring subtle parallax scrolling effects; floating sidebar navigation with animated dress model gallery; main dashboard with dynamic fabric status visualizations and celebratory animation effects when goals are achieved\n- Visual elements: Delicate floral patterns as decorative accents; smooth fade-in animations for data cards; fabric swatches displayed with realistic texture previews and gentle hover zoom effects; dress model images with elegant frame borders and soft shadow depth; animated progress rings for fabric usage with color-changing gradients; sparkle effects on achievement badges; flowing ribbon animations for status indicators; illustrated fashion icons with hand-drawn aesthetic\n- Typography: Elegant serif fonts for headings paired with clean sans-serif for data, ensuring both beauty and readability
+- Interactive components: Smooth page transitions with fade and slide effects; fabric cards with flip animations revealing detailed information; dress images with gentle bounce effect on hover; real-time status badges with pulsing glow animations; confetti animation when fabric becomes sufficient for a dress model; smooth color transitions for inventory updates; elegant modal pop-ups with slide-down entrance; floating action buttons with ripple effects; animated measurement input forms with visual feedback; micro-interactions throughout including button press animations, loading spinners with fashion-themed designs, and success celebrations with animated checkmarks and sparkles

@@ -185,19 +185,19 @@ export default function DashboardEnhanced() {
     <div className="flex min-h-screen">
       {/* Side Menu - Dress Models */}
       <div className="hidden xl:block w-80 border-r border-border bg-sidebar p-6 space-y-4 overflow-y-auto">
-        <div className="flex items-center gap-2 mb-4">
-          <Shirt className="w-5 h-5 text-primary" />
+        <div className="flex items-center gap-2 mb-4 slide-in-left">
+          <Shirt className="w-5 h-5 text-primary wiggle" />
           <h2 className="text-lg font-bold gradient-text-accent">Dress Models</h2>
         </div>
         
         <div className="space-y-3">
           {modelAvailability.map((item, index) => (
-            <Card key={index} className={item.canCreate ? 'border-success shadow-primary hover-lift' : 'border-destructive shadow-colorful hover-lift'}>
+            <Card key={index} className={item.canCreate ? 'border-success shadow-primary hover-lift glow slide-in-left' : 'border-destructive shadow-colorful hover-lift slide-in-left'}>
               <CardContent className="p-4">
                 <div className="space-y-3">
                   {/* Image and Title */}
                   <div className="flex items-start gap-3">
-                    <div className="relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden border-2 border-primary shadow-primary">
+                    <div className="relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden border-2 border-primary shadow-primary hover-scale">
                       <img 
                         src={item.model.imageUrl} 
                         alt={item.model.name}
@@ -209,9 +209,9 @@ export default function DashboardEnhanced() {
                       <div className="flex items-start justify-between gap-2">
                         <h3 className="font-medium text-sm text-foreground leading-tight">{item.model.name}</h3>
                         {item.canCreate ? (
-                          <CheckCircle className="w-4 h-4 text-success flex-shrink-0" />
+                          <CheckCircle className="w-4 h-4 text-success flex-shrink-0 heartbeat" />
                         ) : (
-                          <AlertCircle className="w-4 h-4 text-destructive flex-shrink-0" />
+                          <AlertCircle className="w-4 h-4 text-destructive flex-shrink-0 pulse-slow" />
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground mt-1">
@@ -226,11 +226,11 @@ export default function DashboardEnhanced() {
                   {/* Status and Progress */}
                   {item.canCreate ? (
                     <div className="space-y-1">
-                      <Badge variant="default" className="text-xs bg-success hover:bg-success">
+                      <Badge variant="default" className="text-xs bg-success hover:bg-success shimmer">
                         Can create {item.possibleQuantity} piece{item.possibleQuantity > 1 ? 's' : ''}
                       </Badge>
                       <Progress value={100} className="h-2" />
-                      <p className="text-xs text-success font-medium">
+                      <p className="text-xs text-success font-medium sparkle">
                         ✓ {item.availableFabric.toFixed(1)}m available
                       </p>
                     </div>
@@ -255,7 +255,7 @@ export default function DashboardEnhanced() {
         </div>
 
         <Link to="/inventory">
-          <Button className="w-full mt-4">
+          <Button className="w-full mt-4 shimmer hover-scale">
             <Package className="w-4 h-4 mr-2" />
             Manage Fabric
           </Button>
@@ -264,32 +264,32 @@ export default function DashboardEnhanced() {
 
       {/* Main Dashboard */}
       <div className="flex-1 p-6 space-y-6 overflow-y-auto">
-        <div>
-          <h1 className="text-4xl font-bold gradient-text">Dashboard</h1>
-          <p className="text-muted-foreground mt-1">
+        <div className="slide-in-up">
+          <h1 className="text-4xl font-bold gradient-text sparkle">Dashboard</h1>
+          <p className="text-muted-foreground mt-1 fade-in delay-100">
             Real-time fabric tracking and production overview
           </p>
         </div>
 
         {/* Key Metrics */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Card className="card-primary hover-lift shadow-primary">
+          <Card className="card-primary hover-lift shadow-primary slide-in-up shimmer">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Fabrics</CardTitle>
-              <Package className="h-4 w-4 text-primary" />
+              <Package className="h-4 w-4 text-primary float" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-primary">{stats?.totalFabrics || 0}</div>
+              <div className="text-2xl font-bold text-primary bounce-in">{stats?.totalFabrics || 0}</div>
               <p className="text-xs text-muted-foreground mt-1">
                 {stats?.availableFabrics || 0} available
               </p>
             </CardContent>
           </Card>
 
-          <Card className="card-secondary hover-lift shadow-secondary">
+          <Card className="card-secondary hover-lift shadow-secondary slide-in-up delay-100 shimmer">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Available Fabric</CardTitle>
-              <Scissors className="h-4 w-4 text-secondary" />
+              <Scissors className="h-4 w-4 text-secondary heartbeat" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-foreground">
@@ -301,10 +301,10 @@ export default function DashboardEnhanced() {
             </CardContent>
           </Card>
 
-          <Card className="card-accent hover-lift shadow-accent">
+          <Card className="card-accent hover-lift shadow-accent slide-in-up delay-200 shimmer">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Utilization Rate</CardTitle>
-              <TrendingUp className="h-4 w-4 text-accent" />
+              <TrendingUp className="h-4 w-4 text-accent pulse-slow" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-foreground">{utilizationRate.toFixed(1)}%</div>
@@ -312,10 +312,10 @@ export default function DashboardEnhanced() {
             </CardContent>
           </Card>
 
-          <Card className="card-success hover-lift shadow-primary">
+          <Card className="card-success hover-lift shadow-primary slide-in-up delay-300 shimmer">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Garments Produced</CardTitle>
-              <Shirt className="h-4 w-4 text-secondary" />
+              <Shirt className="h-4 w-4 text-secondary sparkle" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-foreground">{stats?.garmentsProduced || 0}</div>
@@ -325,7 +325,7 @@ export default function DashboardEnhanced() {
             </CardContent>
           </Card>
 
-          <Card className="card-primary hover-lift shadow-primary">
+          <Card className="card-primary hover-lift shadow-primary slide-in-up delay-400 shimmer">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Fabric Saved</CardTitle>
               <Leaf className="h-4 w-4 text-primary" />
@@ -340,10 +340,10 @@ export default function DashboardEnhanced() {
             </CardContent>
           </Card>
 
-          <Card className="card-warning hover-lift shadow-colorful">
+          <Card className="card-warning hover-lift shadow-colorful slide-in-up delay-500 shimmer">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Cost Reduction</CardTitle>
-              <DollarSign className="h-4 w-4 text-warning" />
+              <DollarSign className="h-4 w-4 text-warning glow" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-warning">
