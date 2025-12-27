@@ -20,6 +20,22 @@ const fabricTypes: FabricType[] = [
   'polyester', 'rayon', 'denim', 'chiffon', 'velvet', 'other'
 ];
 
+const patternOptions = [
+  'Solid',
+  'Striped',
+  'Checked',
+  'Floral',
+  'Geometric',
+  'Abstract',
+  'Polka Dots',
+  'Paisley',
+  'Animal Print',
+  'Embroidered',
+  'Printed',
+  'Plain',
+  'Other'
+];
+
 export default function FabricInventory() {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -224,17 +240,28 @@ export default function FabricInventory() {
                     id="color"
                     value={formData.color}
                     onChange={(e) => setFormData({ ...formData, color: e.target.value })}
+                    placeholder="e.g., Red, Blue, Multi-color"
                     required
                   />
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-2 col-span-2">
                   <Label htmlFor="pattern">Pattern</Label>
-                  <Input
-                    id="pattern"
+                  <Select
                     value={formData.pattern}
-                    onChange={(e) => setFormData({ ...formData, pattern: e.target.value })}
-                  />
+                    onValueChange={(value) => setFormData({ ...formData, pattern: value })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select pattern (optional)" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {patternOptions.map((pattern) => (
+                        <SelectItem key={pattern} value={pattern}>
+                          {pattern}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 <div className="space-y-2">
@@ -249,36 +276,75 @@ export default function FabricInventory() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="length_meters">Length (meters) *</Label>
-                  <Input
-                    id="length_meters"
-                    type="number"
-                    step="0.01"
-                    value={formData.length_meters}
-                    onChange={(e) => setFormData({ ...formData, length_meters: e.target.value })}
-                    required
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="width_meters">Width (meters) *</Label>
-                  <Input
-                    id="width_meters"
-                    type="number"
-                    step="0.01"
-                    value={formData.width_meters}
-                    onChange={(e) => setFormData({ ...formData, width_meters: e.target.value })}
-                    required
-                  />
-                </div>
-
-                <div className="space-y-2 col-span-2">
                   <Label htmlFor="client_name">Client/Owner Name</Label>
                   <Input
                     id="client_name"
                     value={formData.client_name}
                     onChange={(e) => setFormData({ ...formData, client_name: e.target.value })}
+                    placeholder="Optional"
                   />
+                </div>
+
+                <div className="col-span-2">
+                  <h3 className="text-sm font-medium text-foreground mb-3">Fabric Measurements *</h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="length_meters">Length (meters)</Label>
+                      <div className="relative">
+                        <Input
+                          id="length_meters"
+                          type="number"
+                          step="0.01"
+                          min="0.01"
+                          value={formData.length_meters}
+                          onChange={(e) => setFormData({ ...formData, length_meters: e.target.value })}
+                          placeholder="0.00"
+                          className="pr-12"
+                          required
+                        />
+                        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                          m
+                        </span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Standard: 1m = 100cm = 39.37 inches
+                      </p>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="width_meters">Width (meters)</Label>
+                      <div className="relative">
+                        <Input
+                          id="width_meters"
+                          type="number"
+                          step="0.01"
+                          min="0.01"
+                          value={formData.width_meters}
+                          onChange={(e) => setFormData({ ...formData, width_meters: e.target.value })}
+                          placeholder="0.00"
+                          className="pr-12"
+                          required
+                        />
+                        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                          m
+                        </span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Common: 0.9m, 1.1m, 1.4m, 1.5m
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-3 p-3 rounded-lg bg-accent">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Total Area:</span>
+                      <span className="font-semibold text-foreground">
+                        {formData.length_meters && formData.width_meters
+                          ? `${(parseFloat(formData.length_meters) * parseFloat(formData.width_meters)).toFixed(2)} m²`
+                          : '0.00 m²'}
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="space-y-2 col-span-2">
@@ -287,6 +353,7 @@ export default function FabricInventory() {
                     id="notes"
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    placeholder="Additional information about the fabric (quality, source, special features, etc.)"
                     rows={3}
                   />
                 </div>
