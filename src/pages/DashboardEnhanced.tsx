@@ -21,6 +21,7 @@ interface DressModelRequirement {
   name: string;
   requiredMeters: number;
   minWidth: number;
+  imageUrl: string;
 }
 
 interface ModelAvailability {
@@ -32,14 +33,54 @@ interface ModelAvailability {
 }
 
 const dressModels: DressModelRequirement[] = [
-  { name: 'Chudidar', requiredMeters: 4.5, minWidth: 1.0 },
-  { name: 'Frock', requiredMeters: 2.0, minWidth: 1.1 },
-  { name: 'Blouse', requiredMeters: 0.8, minWidth: 0.9 },
-  { name: 'Kids Dress (2-4 yrs)', requiredMeters: 1.5, minWidth: 0.8 },
-  { name: 'Kids Dress (5-8 yrs)', requiredMeters: 2.0, minWidth: 0.9 },
-  { name: 'Standard Kurti', requiredMeters: 2.5, minWidth: 1.0 },
-  { name: 'Long Kurti', requiredMeters: 3.0, minWidth: 1.0 },
-  { name: 'Casual Dress', requiredMeters: 2.5, minWidth: 1.2 },
+  { 
+    name: 'Chudidar', 
+    requiredMeters: 4.5, 
+    minWidth: 1.0,
+    imageUrl: 'https://miaoda-site-img.s3cdn.medo.dev/images/d18f1a5e-1579-448e-98b9-b847e7d81ee5.jpg'
+  },
+  { 
+    name: 'Frock', 
+    requiredMeters: 2.0, 
+    minWidth: 1.1,
+    imageUrl: 'https://miaoda-site-img.s3cdn.medo.dev/images/6093e4eb-e163-4d62-af18-30007422b81f.jpg'
+  },
+  { 
+    name: 'Blouse', 
+    requiredMeters: 0.8, 
+    minWidth: 0.9,
+    imageUrl: 'https://miaoda-site-img.s3cdn.medo.dev/images/76469139-fa6a-4adc-b46d-581d18a26b30.jpg'
+  },
+  { 
+    name: 'Kids Dress (2-4 yrs)', 
+    requiredMeters: 1.5, 
+    minWidth: 0.8,
+    imageUrl: 'https://miaoda-site-img.s3cdn.medo.dev/images/d713e4ad-116d-484b-8edb-962e726b19b4.jpg'
+  },
+  { 
+    name: 'Kids Dress (5-8 yrs)', 
+    requiredMeters: 2.0, 
+    minWidth: 0.9,
+    imageUrl: 'https://miaoda-site-img.s3cdn.medo.dev/images/3aac07db-2abc-4a92-982f-59f6520c0f13.jpg'
+  },
+  { 
+    name: 'Standard Kurti', 
+    requiredMeters: 2.5, 
+    minWidth: 1.0,
+    imageUrl: 'https://miaoda-site-img.s3cdn.medo.dev/images/023b788d-c327-473b-8b0a-d2f9ec240a9e.jpg'
+  },
+  { 
+    name: 'Long Kurti', 
+    requiredMeters: 3.0, 
+    minWidth: 1.0,
+    imageUrl: 'https://miaoda-site-img.s3cdn.medo.dev/images/32ff5174-0628-45da-a0c3-554bbbad3984.jpg'
+  },
+  { 
+    name: 'Casual Dress', 
+    requiredMeters: 2.5, 
+    minWidth: 1.2,
+    imageUrl: 'https://miaoda-site-img.s3cdn.medo.dev/images/98ce2997-4419-494b-b06f-f77736fbc5fa.jpg'
+  },
 ];
 
 export default function DashboardEnhanced() {
@@ -153,20 +194,36 @@ export default function DashboardEnhanced() {
           {modelAvailability.map((item, index) => (
             <Card key={index} className={item.canCreate ? 'border-primary' : 'border-border'}>
               <CardContent className="p-4">
-                <div className="space-y-2">
-                  <div className="flex items-start justify-between">
-                    <h3 className="font-medium text-sm text-foreground">{item.model.name}</h3>
-                    {item.canCreate ? (
-                      <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                    ) : (
-                      <AlertCircle className="w-4 h-4 text-destructive flex-shrink-0" />
-                    )}
-                  </div>
-                  
-                  <div className="text-xs text-muted-foreground">
-                    Required: {item.model.requiredMeters}m (width ≥{item.model.minWidth}m)
+                <div className="space-y-3">
+                  {/* Image and Title */}
+                  <div className="flex items-start gap-3">
+                    <div className="relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden border-2 border-border">
+                      <img 
+                        src={item.model.imageUrl} 
+                        alt={item.model.name}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="font-medium text-sm text-foreground leading-tight">{item.model.name}</h3>
+                        {item.canCreate ? (
+                          <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                        ) : (
+                          <AlertCircle className="w-4 h-4 text-destructive flex-shrink-0" />
+                        )}
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        Required: {item.model.requiredMeters}m
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        Width ≥{item.model.minWidth}m
+                      </p>
+                    </div>
                   </div>
 
+                  {/* Status and Progress */}
                   {item.canCreate ? (
                     <div className="space-y-1">
                       <Badge variant="default" className="text-xs">
