@@ -1,0 +1,451 @@
+import { useEffect, useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { getDashboardStats, getFabrics, getProductionRecords, getGarmentTemplates } from '@/db/api';
+import type { DashboardStats, Fabric, ProductionRecord, GarmentTemplate } from '@/types/types';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
+import { Package, TrendingUp, Leaf, DollarSign, Scissors, AlertCircle, CheckCircle, Sparkles, Shirt } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+
+interface FabricByColor {
+  color: string;
+  totalMeters: number;
+  fabricCount: number;
+  fabrics: Fabric[];
+}
+
+interface DressModelRequirement {
+  name: string;
+  requiredMeters: number;
+  minWidth: number;
+}
+
+interface ModelAvailability {
+  model: DressModelRequirement;
+  canCreate: boolean;
+  shortage: number;
+  availableFabric: number;
+  possibleQuantity: number;
+}
+
+const dressModels: DressModelRequirement[] = [
+  { name: 'Chudidar', requiredMeters: 4.5, minWidth: 1.0 },
+  { name: 'Frock', requiredMeters: 2.0, minWidth: 1.1 },
+  { name: 'Blouse', requiredMeters: 0.8, minWidth: 0.9 },
+  { name: 'Kids Dress (2-4 yrs)', requiredMeters: 1.5, minWidth: 0.8 },
+  { name: 'Kids Dress (5-8 yrs)', requiredMeters: 2.0, minWidth: 0.9 },
+  { name: 'Standard Kurti', requiredMeters: 2.5, minWidth: 1.0 },
+  { name: 'Long Kurti', requiredMeters: 3.0, minWidth: 1.0 },
+  { name: 'Casual Dress', requiredMeters: 2.5, minWidth: 1.2 },
+];
+
+export default function DashboardEnhanced() {
+  const { user } = useAuth();
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [fabrics, setFabrics] = useState<Fabric[]>([]);
+  const [fabricsByColor, setFabricsByColor] = useState<FabricByColor[]>([]);
+  const [modelAvailability, setModelAvailability] = useState<ModelAvailability[]>([]);
+  const [recentProduction, setRecentProduction] = useState<ProductionRecord[]>([]);
+  const [garmentTemplates, setGarmentTemplates] = useState<GarmentTemplate[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!user) return;
+    loadData();
+  }, [user]);
+
+  const loadData = async () => {
+    if (!user) return;
+    try {
+      const [statsData, fabricsData, productionData, templatesData] = await Promise.all([
+        getDashboardStats(user.id),
+        getFabrics(user.id),
+        getProductionRecords(user.id),
+        getGarmentTemplates(),
+      ]);
+
+      setStats(statsData);
+      setFabrics(fabricsData);
+      setRecentProduction(productionData.slice(0, 5));
+      setGarmentTemplates(templatesData);
+
+      // Group fabrics by color
+      const colorGroups = fabricsData
+        .filter(f => f.is_available)
+        .reduce((acc, fabric) => {
+          const color = fabric.color.toLowerCase();
+          if (!acc[color]) {
+            acc[color] = {
+              color: fabric.color,
+              totalMeters: 0,
+              fabricCount: 0,
+              fabrics: [],
+            };
+          }
+          acc[color].totalMeters += fabric.length_meters;
+          acc[color].fabricCount += 1;
+          acc[color].fabrics.push(fabric);
+          return acc;
+        }, {} as Record<string, FabricByColor>);
+
+      const colorGroupsArray = Object.values(colorGroups).sort((a, b) => b.totalMeters - a.totalMeters);
+      setFabricsByColor(colorGroupsArray);
+
+      // Calculate model availability
+      const availability = dressModels.map(model => {
+        // Find fabrics that meet width requirement
+        const suitableFabrics = fabricsData.filter(
+          f => f.is_available && f.width_meters >= model.minWidth
+        );
+
+        const totalAvailable = suitableFabrics.reduce((sum, f) => sum + f.length_meters, 0);
+        const canCreate = totalAvailable >= model.requiredMeters;
+        const shortage = canCreate ? 0 : model.requiredMeters - totalAvailable;
+        const possibleQuantity = Math.floor(totalAvailable / model.requiredMeters);
+
+        return {
+          model,
+          canCreate,
+          shortage,
+          availableFabric: totalAvailable,
+          possibleQuantity,
+        };
+      });
+
+      setModelAvailability(availability);
+    } catch (error) {
+      console.error('Error loading dashboard data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="p-6 space-y-6">
+        <Skeleton className="h-8 w-64 bg-muted" />
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {[...Array(6)].map((_, i) => (
+            <Skeleton key={i} className="h-32 bg-muted" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  const utilizationRate = stats && stats.totalFabricMeters > 0
+    ? ((stats.totalFabricMeters - (fabrics.filter(f => f.is_available).reduce((sum, f) => sum + f.length_meters, 0))) / stats.totalFabricMeters) * 100
+    : 0;
+
+  return (
+    <div className="flex min-h-screen">
+      {/* Side Menu - Dress Models */}
+      <div className="hidden xl:block w-80 border-r border-border bg-sidebar p-6 space-y-4 overflow-y-auto">
+        <div className="flex items-center gap-2 mb-4">
+          <Shirt className="w-5 h-5 text-primary" />
+          <h2 className="text-lg font-bold text-foreground">Dress Models</h2>
+        </div>
+        
+        <div className="space-y-3">
+          {modelAvailability.map((item, index) => (
+            <Card key={index} className={item.canCreate ? 'border-primary' : 'border-border'}>
+              <CardContent className="p-4">
+                <div className="space-y-2">
+                  <div className="flex items-start justify-between">
+                    <h3 className="font-medium text-sm text-foreground">{item.model.name}</h3>
+                    {item.canCreate ? (
+                      <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                    ) : (
+                      <AlertCircle className="w-4 h-4 text-destructive flex-shrink-0" />
+                    )}
+                  </div>
+                  
+                  <div className="text-xs text-muted-foreground">
+                    Required: {item.model.requiredMeters}m (width ≥{item.model.minWidth}m)
+                  </div>
+
+                  {item.canCreate ? (
+                    <div className="space-y-1">
+                      <Badge variant="default" className="text-xs">
+                        Can create {item.possibleQuantity} piece{item.possibleQuantity > 1 ? 's' : ''}
+                      </Badge>
+                      <Progress value={100} className="h-2" />
+                      <p className="text-xs text-primary font-medium">
+                        ✓ {item.availableFabric.toFixed(1)}m available
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-1">
+                      <Badge variant="destructive" className="text-xs">
+                        Need {item.shortage.toFixed(1)}m more
+                      </Badge>
+                      <Progress 
+                        value={(item.availableFabric / item.model.requiredMeters) * 100} 
+                        className="h-2"
+                      />
+                      <p className="text-xs text-muted-foreground">
+                        {item.availableFabric.toFixed(1)}m / {item.model.requiredMeters}m
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <Link to="/inventory">
+          <Button className="w-full mt-4">
+            <Package className="w-4 h-4 mr-2" />
+            Manage Fabric
+          </Button>
+        </Link>
+      </div>
+
+      {/* Main Dashboard */}
+      <div className="flex-1 p-6 space-y-6 overflow-y-auto">
+        <div>
+          <h1 className="text-3xl font-bold text-foreground">Dashboard</h1>
+          <p className="text-muted-foreground mt-1">
+            Real-time fabric tracking and production overview
+          </p>
+        </div>
+
+        {/* Key Metrics */}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Total Fabrics</CardTitle>
+              <Package className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-foreground">{stats?.totalFabrics || 0}</div>
+              <p className="text-xs text-muted-foreground mt-1">
+                {stats?.availableFabrics || 0} available
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Available Fabric</CardTitle>
+              <Scissors className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-foreground">
+                {fabrics.filter(f => f.is_available).reduce((sum, f) => sum + f.length_meters, 0).toFixed(1)}m
+              </div>
+              <p className="text-xs text-muted-foreground mt-1">
+                Total length in meters
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Utilization Rate</CardTitle>
+              <TrendingUp className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-foreground">{utilizationRate.toFixed(1)}%</div>
+              <Progress value={utilizationRate} className="mt-2" />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Garments Produced</CardTitle>
+              <Shirt className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-foreground">{stats?.garmentsProduced || 0}</div>
+              <p className="text-xs text-muted-foreground mt-1">
+                Total production count
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Fabric Saved</CardTitle>
+              <Leaf className="h-4 w-4 text-primary" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-primary">
+                {stats?.fabricSaved.toFixed(2) || 0}m
+              </div>
+              <p className="text-xs text-muted-foreground mt-1">
+                Waste reduction achieved
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Cost Reduction</CardTitle>
+              <DollarSign className="h-4 w-4 text-secondary" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-secondary">
+                ${stats?.costReduction.toFixed(2) || 0}
+              </div>
+              <p className="text-xs text-muted-foreground mt-1">
+                Total savings
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Fabric by Color */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Fabric Inventory by Color</CardTitle>
+            <CardDescription>
+              Available fabric grouped by color for patchwork and mixed designs
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {fabricsByColor.length === 0 ? (
+              <p className="text-sm text-muted-foreground text-center py-8">
+                No fabric available. Add fabric to your inventory to get started.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {fabricsByColor.map((group, index) => (
+                  <div key={index} className="flex items-center justify-between p-3 rounded-lg border border-border">
+                    <div className="flex items-center gap-3">
+                      <div 
+                        className="w-8 h-8 rounded-full border-2 border-border"
+                        style={{ 
+                          backgroundColor: group.color.toLowerCase().includes('white') ? '#ffffff' : 
+                                         group.color.toLowerCase().includes('black') ? '#000000' :
+                                         group.color.toLowerCase().includes('red') ? '#ef4444' :
+                                         group.color.toLowerCase().includes('blue') ? '#3b82f6' :
+                                         group.color.toLowerCase().includes('green') ? '#10b981' :
+                                         group.color.toLowerCase().includes('yellow') ? '#eab308' :
+                                         group.color.toLowerCase().includes('purple') ? '#a855f7' :
+                                         group.color.toLowerCase().includes('pink') ? '#ec4899' :
+                                         group.color.toLowerCase().includes('orange') ? '#f97316' :
+                                         '#6b7280'
+                        }}
+                      />
+                      <div>
+                        <p className="font-medium text-foreground">{group.color}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {group.fabricCount} piece{group.fabricCount > 1 ? 's' : ''}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-bold text-foreground">{group.totalMeters.toFixed(1)}m</p>
+                      <p className="text-xs text-muted-foreground">total length</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* AI Suggestions for Waste Fabric */}
+        {fabricsByColor.length > 1 && (
+          <Card className="border-primary">
+            <CardHeader>
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-primary" />
+                <CardTitle>AI Design Suggestions</CardTitle>
+              </div>
+              <CardDescription>
+                Creative ways to use your available fabric inventory
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {fabricsByColor.slice(0, 3).map((group, index) => {
+                  const possibleBlouses = Math.floor(group.totalMeters / 0.8);
+                  const possibleKidsDress = Math.floor(group.totalMeters / 1.5);
+                  
+                  return (
+                    <div key={index} className="p-4 rounded-lg bg-accent">
+                      <p className="font-medium text-foreground mb-2">
+                        Using {group.color} fabric ({group.totalMeters.toFixed(1)}m):
+                      </p>
+                      <ul className="text-sm text-muted-foreground space-y-1 ml-4">
+                        {possibleBlouses > 0 && (
+                          <li>• Create {possibleBlouses} blouse{possibleBlouses > 1 ? 's' : ''}</li>
+                        )}
+                        {possibleKidsDress > 0 && (
+                          <li>• Create {possibleKidsDress} kids dress{possibleKidsDress > 1 ? 'es' : ''}</li>
+                        )}
+                        {group.totalMeters < 0.8 && (
+                          <li>• Save for patchwork or embellishments</li>
+                        )}
+                      </ul>
+                    </div>
+                  );
+                })}
+
+                {fabricsByColor.length >= 2 && (
+                  <div className="p-4 rounded-lg bg-primary/10 border border-primary">
+                    <p className="font-medium text-primary mb-2">
+                      💡 Patchwork Design Suggestion:
+                    </p>
+                    <p className="text-sm text-foreground">
+                      Combine {fabricsByColor[0].color} + {fabricsByColor[1].color} fabrics to create 
+                      unique patchwork designs for blouses, kids dresses, or decorative items.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <Link to="/recommendations">
+                <Button className="w-full mt-4">
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  View All AI Recommendations
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Recent Production */}
+        {recentProduction.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Recent Production</CardTitle>
+              <CardDescription>Latest garments produced</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {recentProduction.map((record) => {
+                  const template = garmentTemplates.find(t => t.id === record.garment_template_id);
+                  return (
+                    <div key={record.id} className="flex items-center justify-between p-3 rounded-lg border border-border">
+                      <div>
+                        <p className="font-medium text-foreground">{template?.name || 'Unknown Garment'}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {new Date(record.production_date).toLocaleDateString()} • Qty: {record.quantity}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm font-medium text-foreground">
+                          {record.fabric_used_meters.toFixed(1)}m used
+                        </p>
+                        <p className="text-xs text-primary">
+                          {record.fabric_saved_meters.toFixed(1)}m saved
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </div>
+  );
+}

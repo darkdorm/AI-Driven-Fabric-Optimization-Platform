@@ -1,4 +1,4 @@
-import Dashboard from './pages/Dashboard';
+import DashboardEnhanced from './pages/DashboardEnhanced';
 import FabricInventory from './pages/FabricInventory';
 import Customers from './pages/Customers';
 import AIRecommendations from './pages/AIRecommendations';
@@ -19,7 +19,7 @@ const routes: RouteConfig[] = [
   {
     name: 'Dashboard',
     path: '/',
-    element: <Dashboard />
+    element: <DashboardEnhanced />
   },
   {
     name: 'Fabric Inventory',
