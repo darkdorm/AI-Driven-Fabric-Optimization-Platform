@@ -187,17 +187,17 @@ export default function DashboardEnhanced() {
       <div className="hidden xl:block w-80 border-r border-border bg-sidebar p-6 space-y-4 overflow-y-auto">
         <div className="flex items-center gap-2 mb-4">
           <Shirt className="w-5 h-5 text-primary" />
-          <h2 className="text-lg font-bold text-foreground">Dress Models</h2>
+          <h2 className="text-lg font-bold gradient-text-accent">Dress Models</h2>
         </div>
         
         <div className="space-y-3">
           {modelAvailability.map((item, index) => (
-            <Card key={index} className={item.canCreate ? 'border-primary' : 'border-border'}>
+            <Card key={index} className={item.canCreate ? 'border-success shadow-primary hover-lift' : 'border-destructive shadow-colorful hover-lift'}>
               <CardContent className="p-4">
                 <div className="space-y-3">
                   {/* Image and Title */}
                   <div className="flex items-start gap-3">
-                    <div className="relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden border-2 border-border">
+                    <div className="relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden border-2 border-primary shadow-primary">
                       <img 
                         src={item.model.imageUrl} 
                         alt={item.model.name}
@@ -209,7 +209,7 @@ export default function DashboardEnhanced() {
                       <div className="flex items-start justify-between gap-2">
                         <h3 className="font-medium text-sm text-foreground leading-tight">{item.model.name}</h3>
                         {item.canCreate ? (
-                          <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                          <CheckCircle className="w-4 h-4 text-success flex-shrink-0" />
                         ) : (
                           <AlertCircle className="w-4 h-4 text-destructive flex-shrink-0" />
                         )}
@@ -226,11 +226,11 @@ export default function DashboardEnhanced() {
                   {/* Status and Progress */}
                   {item.canCreate ? (
                     <div className="space-y-1">
-                      <Badge variant="default" className="text-xs">
+                      <Badge variant="default" className="text-xs bg-success hover:bg-success">
                         Can create {item.possibleQuantity} piece{item.possibleQuantity > 1 ? 's' : ''}
                       </Badge>
                       <Progress value={100} className="h-2" />
-                      <p className="text-xs text-primary font-medium">
+                      <p className="text-xs text-success font-medium">
                         ✓ {item.availableFabric.toFixed(1)}m available
                       </p>
                     </div>
@@ -265,7 +265,7 @@ export default function DashboardEnhanced() {
       {/* Main Dashboard */}
       <div className="flex-1 p-6 space-y-6 overflow-y-auto">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Dashboard</h1>
+          <h1 className="text-4xl font-bold gradient-text">Dashboard</h1>
           <p className="text-muted-foreground mt-1">
             Real-time fabric tracking and production overview
           </p>
@@ -273,38 +273,38 @@ export default function DashboardEnhanced() {
 
         {/* Key Metrics */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Card>
+          <Card className="card-primary hover-lift shadow-primary">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Fabrics</CardTitle>
-              <Package className="h-4 w-4 text-muted-foreground" />
+              <Package className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-foreground">{stats?.totalFabrics || 0}</div>
+              <div className="text-2xl font-bold text-primary">{stats?.totalFabrics || 0}</div>
               <p className="text-xs text-muted-foreground mt-1">
                 {stats?.availableFabrics || 0} available
               </p>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="card-secondary hover-lift shadow-secondary">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Available Fabric</CardTitle>
-              <Scissors className="h-4 w-4 text-muted-foreground" />
+              <Scissors className="h-4 w-4 text-secondary" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-foreground">
                 {fabrics.filter(f => f.is_available).reduce((sum, f) => sum + f.length_meters, 0).toFixed(1)}m
               </div>
-              <p className="text-xs text-muted-foreground mt-1">
+              <p className="text-xs text-secondary mt-1">
                 Total length in meters
               </p>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="card-accent hover-lift shadow-accent">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Utilization Rate</CardTitle>
-              <TrendingUp className="h-4 w-4 text-muted-foreground" />
+              <TrendingUp className="h-4 w-4 text-accent" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-foreground">{utilizationRate.toFixed(1)}%</div>
@@ -312,20 +312,20 @@ export default function DashboardEnhanced() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="card-success hover-lift shadow-primary">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Garments Produced</CardTitle>
-              <Shirt className="h-4 w-4 text-muted-foreground" />
+              <Shirt className="h-4 w-4 text-secondary" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-foreground">{stats?.garmentsProduced || 0}</div>
-              <p className="text-xs text-muted-foreground mt-1">
+              <p className="text-xs text-secondary mt-1">
                 Total production count
               </p>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="card-primary hover-lift shadow-primary">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Fabric Saved</CardTitle>
               <Leaf className="h-4 w-4 text-primary" />
@@ -334,22 +334,22 @@ export default function DashboardEnhanced() {
               <div className="text-2xl font-bold text-primary">
                 {stats?.fabricSaved.toFixed(2) || 0}m
               </div>
-              <p className="text-xs text-muted-foreground mt-1">
+              <p className="text-xs text-secondary mt-1">
                 Waste reduction achieved
               </p>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="card-warning hover-lift shadow-colorful">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Cost Reduction</CardTitle>
-              <DollarSign className="h-4 w-4 text-secondary" />
+              <DollarSign className="h-4 w-4 text-warning" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-secondary">
+              <div className="text-2xl font-bold text-warning">
                 ${stats?.costReduction.toFixed(2) || 0}
               </div>
-              <p className="text-xs text-muted-foreground mt-1">
+              <p className="text-xs text-warning mt-1">
                 Total savings
               </p>
             </CardContent>
