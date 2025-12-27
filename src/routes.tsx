@@ -1,4 +1,10 @@
-import SamplePage from './pages/SamplePage';
+import Dashboard from './pages/Dashboard';
+import FabricInventory from './pages/FabricInventory';
+import AIRecommendations from './pages/AIRecommendations';
+import ProductionTracking from './pages/ProductionTracking';
+import WeeklyReports from './pages/WeeklyReports';
+import AdminPanel from './pages/AdminPanel';
+import Login from './pages/Login';
 import type { ReactNode } from 'react';
 
 interface RouteConfig {
@@ -10,9 +16,40 @@ interface RouteConfig {
 
 const routes: RouteConfig[] = [
   {
-    name: 'Sample Page',
+    name: 'Dashboard',
     path: '/',
-    element: <SamplePage />
+    element: <Dashboard />
+  },
+  {
+    name: 'Fabric Inventory',
+    path: '/inventory',
+    element: <FabricInventory />
+  },
+  {
+    name: 'AI Recommendations',
+    path: '/recommendations',
+    element: <AIRecommendations />
+  },
+  {
+    name: 'Production Tracking',
+    path: '/production',
+    element: <ProductionTracking />
+  },
+  {
+    name: 'Weekly Reports',
+    path: '/reports',
+    element: <WeeklyReports />
+  },
+  {
+    name: 'Admin Panel',
+    path: '/admin',
+    element: <AdminPanel />
+  },
+  {
+    name: 'Login',
+    path: '/login',
+    element: <Login />,
+    visible: false
   }
 ];
 
