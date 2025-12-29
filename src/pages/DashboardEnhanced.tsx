@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import TutorialProvider, { dashboardSteps } from "@/components/tutorial/TutorialProvider";
+import HelpButton from "@/components/tutorial/HelpButton";
 import { useAuth } from '@/contexts/AuthContext';
 import { getDashboardStats, getFabrics, getProductionRecords, getGarmentTemplates } from '@/db/api';
 import type { DashboardStats, Fabric, ProductionRecord, GarmentTemplate } from '@/types/types';
@@ -182,9 +184,10 @@ export default function DashboardEnhanced() {
     : 0;
 
   return (
+    <TutorialProvider steps={dashboardSteps} page="dashboard">
     <div className="flex min-h-screen mesh-gradient">
       {/* Side Menu - Dress Models */}
-      <div className="hidden xl:block w-80 border-r border-border frosted p-6 space-y-4 overflow-y-auto scroll-modern">
+      <div className="hidden xl:block w-80 border-r border-border frosted p-6 space-y-4 overflow-y-auto scroll-modern" data-tour="dress-models">
         <div className="flex items-center gap-2 mb-4 slide-in-left">
           <Shirt className="w-5 h-5 text-primary wiggle" />
           <h2 className="text-lg font-bold gradient-text-accent text-modern">Dress Models</h2>
@@ -273,7 +276,7 @@ export default function DashboardEnhanced() {
 
         {/* Key Metrics */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Card className="glass-card card-primary hover-glow slide-in-up shimmer rounded-modern elevation-3">
+          <Card className="glass-card card-primary" data-tour="total-fabrics hover-glow slide-in-up shimmer rounded-modern elevation-3">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium text-modern">Total Fabrics</CardTitle>
               <Package className="h-4 w-4 text-primary float" />
@@ -504,5 +507,7 @@ export default function DashboardEnhanced() {
         )}
       </div>
     </div>
+    <HelpButton page="dashboard" />
+    </TutorialProvider>
   );
 }

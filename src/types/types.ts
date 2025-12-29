@@ -31,6 +31,7 @@ export interface Profile {
   phone: string | null;
   username: string | null;
   role: UserRole;
+  tutorial_completed?: boolean;
   created_at: string;
   updated_at: string;
 }

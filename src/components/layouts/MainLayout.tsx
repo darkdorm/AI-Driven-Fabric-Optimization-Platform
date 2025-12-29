@@ -23,12 +23,12 @@ interface MainLayoutProps {
 }
 
 const navigation = [
-  { name: 'Dashboard', href: '/', icon: LayoutDashboard },
-  { name: 'Fabric Inventory', href: '/inventory', icon: Package },
-  { name: 'Customers', href: '/customers', icon: Users },
-  { name: 'AI Recommendations', href: '/recommendations', icon: Sparkles },
-  { name: 'Production Tracking', href: '/production', icon: ClipboardList },
-  { name: 'Weekly Reports', href: '/reports', icon: BarChart3 },
+  { name: 'Dashboard', dataTour: 'sidebar-dashboard', href: '/', icon: LayoutDashboard },
+  { name: 'Fabric Inventory', dataTour: 'sidebar-inventory', href: '/inventory', icon: Package },
+  { name: 'Customers', dataTour: 'sidebar-customers', href: '/customers', icon: Users },
+  { name: 'AI Recommendations', dataTour: 'sidebar-ai', href: '/recommendations', icon: Sparkles },
+  { name: 'Production Tracking', dataTour: 'sidebar-production', href: '/production', icon: ClipboardList },
+  { name: 'Weekly Reports', dataTour: 'sidebar-reports', href: '/reports', icon: BarChart3 },
 ];
 
 function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) {
@@ -44,6 +44,7 @@ function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate
             key={item.name}
             to={item.href}
             onClick={onNavigate}
+            data-tour={item.dataTour}
             className={cn(
               'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
               isActive

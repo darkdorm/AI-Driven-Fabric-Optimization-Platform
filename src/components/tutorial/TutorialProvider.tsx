@@ -1,0 +1,373 @@
+import { useState, useEffect } from 'react';
+import Joyride, { CallBackProps, STATUS, Step } from 'react-joyride';
+import { useAuth } from '@/contexts/AuthContext';
+import { updateProfile } from '@/db/api';
+
+// Tutorial steps for each page
+export const dashboardSteps: Step[] = [
+  {
+    target: 'body',
+    content: (
+      <div className="space-y-3">
+        <div className="flex items-start gap-3">
+          <img 
+            src="https://miaoda-site-img.s3cdn.medo.dev/images/f0f92e8a-9c10-4527-a79d-4d05d0018083.jpg" 
+            alt="Guide" 
+            className="w-16 h-16 rounded-full object-cover border-2 border-primary"
+          />
+          <div>
+            <h3 className="font-bold text-lg text-primary">Welcome! I'm Stella! 👋</h3>
+            <p className="text-sm mt-1">I'm your personal guide to the AI Fabric Optimization Platform. Let me show you around!</p>
+          </div>
+        </div>
+      </div>
+    ),
+    placement: 'center',
+    disableBeacon: true,
+  },
+  {
+    target: '[data-tour="total-fabrics"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">📦 Total Fabrics</p>
+        <p className="text-sm">This shows your total fabric inventory. Keep track of all your materials here!</p>
+      </div>
+    ),
+    placement: 'bottom',
+  },
+  {
+    target: '[data-tour="available-fabrics"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">✅ Available Fabrics</p>
+        <p className="text-sm">These are fabrics ready to use for production. The more available, the more dresses you can make!</p>
+      </div>
+    ),
+    placement: 'bottom',
+  },
+  {
+    target: '[data-tour="production-count"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">👗 Production Count</p>
+        <p className="text-sm">Track how many garments you've produced. Watch this number grow as you create sustainable fashion!</p>
+      </div>
+    ),
+    placement: 'bottom',
+  },
+  {
+    target: '[data-tour="dress-models"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">🎨 Dress Models</p>
+        <p className="text-sm">These are predefined dress templates. Each shows required fabrics and what you currently have. Green means ready to make!</p>
+      </div>
+    ),
+    placement: 'top',
+  },
+  {
+    target: '[data-tour="sidebar-inventory"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">📋 Fabric Inventory</p>
+        <p className="text-sm">Click here to manage your fabric collection. Add new fabrics, edit details, or remove items.</p>
+      </div>
+    ),
+    placement: 'right',
+  },
+  {
+    target: '[data-tour="sidebar-ai"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">🤖 AI Recommendations</p>
+        <p className="text-sm">Our AI analyzes your fabrics and suggests optimal dress designs to minimize waste!</p>
+      </div>
+    ),
+    placement: 'right',
+  },
+  {
+    target: '[data-tour="sidebar-production"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">🏭 Production Tracking</p>
+        <p className="text-sm">Record completed garments here. The system automatically updates inventory and generates sustainability reports!</p>
+      </div>
+    ),
+    placement: 'right',
+  },
+];
+
+export const inventorySteps: Step[] = [
+  {
+    target: 'body',
+    content: (
+      <div className="space-y-3">
+        <div className="flex items-start gap-3">
+          <img 
+            src="https://miaoda-site-img.s3cdn.medo.dev/images/f0f92e8a-9c10-4527-a79d-4d05d0018083.jpg" 
+            alt="Guide" 
+            className="w-16 h-16 rounded-full object-cover border-2 border-primary"
+          />
+          <div>
+            <h3 className="font-bold text-lg text-primary">Fabric Inventory 📦</h3>
+            <p className="text-sm mt-1">This is where you manage all your fabric materials. Let me show you how!</p>
+          </div>
+        </div>
+      </div>
+    ),
+    placement: 'center',
+    disableBeacon: true,
+  },
+  {
+    target: '[data-tour="add-fabric-btn"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">➕ Add New Fabric</p>
+        <p className="text-sm">Click here to add new fabric to your inventory. Enter type, color, dimensions, and other details.</p>
+      </div>
+    ),
+    placement: 'bottom',
+  },
+  {
+    target: '[data-tour="fabric-cards"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">🎴 Fabric Cards</p>
+        <p className="text-sm">Each card shows fabric details: type, color, pattern, dimensions, and availability status. Edit or delete as needed!</p>
+      </div>
+    ),
+    placement: 'top',
+  },
+];
+
+export const aiRecommendationsSteps: Step[] = [
+  {
+    target: 'body',
+    content: (
+      <div className="space-y-3">
+        <div className="flex items-start gap-3">
+          <img 
+            src="https://miaoda-site-img.s3cdn.medo.dev/images/f0f92e8a-9c10-4527-a79d-4d05d0018083.jpg" 
+            alt="Guide" 
+            className="w-16 h-16 rounded-full object-cover border-2 border-primary"
+          />
+          <div>
+            <h3 className="font-bold text-lg text-primary">AI Recommendations 🤖</h3>
+            <p className="text-sm mt-1">Our AI analyzes your fabrics and suggests the best garment designs to minimize waste!</p>
+          </div>
+        </div>
+      </div>
+    ),
+    placement: 'center',
+    disableBeacon: true,
+  },
+  {
+    target: '[data-tour="generate-btn"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">✨ Generate Recommendations</p>
+        <p className="text-sm">Click to analyze your current inventory and get AI-powered design suggestions!</p>
+      </div>
+    ),
+    placement: 'bottom',
+  },
+  {
+    target: '[data-tour="recommendations-list"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">📋 Recommendations</p>
+        <p className="text-sm">View suggested garments with fabric combinations, quantities, and waste reduction potential!</p>
+      </div>
+    ),
+    placement: 'top',
+  },
+];
+
+export const productionSteps: Step[] = [
+  {
+    target: 'body',
+    content: (
+      <div className="space-y-3">
+        <div className="flex items-start gap-3">
+          <img 
+            src="https://miaoda-site-img.s3cdn.medo.dev/images/f0f92e8a-9c10-4527-a79d-4d05d0018083.jpg" 
+            alt="Guide" 
+            className="w-16 h-16 rounded-full object-cover border-2 border-primary"
+          />
+          <div>
+            <h3 className="font-bold text-lg text-primary">Production Tracking 🏭</h3>
+            <p className="text-sm mt-1">Record completed garments and track your sustainability impact!</p>
+          </div>
+        </div>
+      </div>
+    ),
+    placement: 'center',
+    disableBeacon: true,
+  },
+  {
+    target: '[data-tour="record-production-btn"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">📝 Record Production</p>
+        <p className="text-sm">When you complete a garment, record it here. The system updates inventory and generates a sustainability document!</p>
+      </div>
+    ),
+    placement: 'bottom',
+  },
+  {
+    target: '[data-tour="production-records"]',
+    content: (
+      <div className="space-y-2">
+        <p className="font-semibold">📊 Production History</p>
+        <p className="text-sm">View all completed garments with fabric usage, waste reduction, and sustainability metrics!</p>
+      </div>
+    ),
+    placement: 'top',
+  },
+];
+
+interface TutorialProviderProps {
+  children: React.ReactNode;
+  steps: Step[];
+  page: string;
+}
+
+export default function TutorialProvider({ children, steps, page }: TutorialProviderProps) {
+  const { user } = useAuth();
+  const [run, setRun] = useState(false);
+  const [stepIndex, setStepIndex] = useState(0);
+
+  useEffect(() => {
+    // Check if user has completed tutorial for this page
+    const tutorialKey = `tutorial_${page}_completed`;
+    const completed = localStorage.getItem(tutorialKey);
+    
+    // Show tutorial if not completed and user just logged in
+    if (!completed && user) {
+      const timer = setTimeout(() => {
+        setRun(true);
+      }, 1000); // Delay to let page load
+      return () => clearTimeout(timer);
+    }
+  }, [user, page]);
+
+  const handleJoyrideCallback = (data: CallBackProps) => {
+    const { status, index, action } = data;
+    
+    if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status as any)) {
+      // Mark tutorial as completed
+      localStorage.setItem(`tutorial_${page}_completed`, 'true');
+      setRun(false);
+      setStepIndex(0);
+      
+      // Update user profile if this is the first tutorial
+      if (page === 'dashboard' && user) {
+        updateProfile(user.id, { tutorial_completed: true }).catch(console.error);
+      }
+    } else if (action === 'next' || action === 'prev') {
+      setStepIndex(index + (action === 'next' ? 1 : -1));
+    }
+  };
+
+  // Function to restart tutorial (can be called from help button)
+  const restartTutorial = () => {
+    setStepIndex(0);
+    setRun(true);
+  };
+
+  // Expose restart function globally
+  useEffect(() => {
+    (window as any)[`restartTutorial_${page}`] = restartTutorial;
+    return () => {
+      delete (window as any)[`restartTutorial_${page}`];
+    };
+  }, [page]);
+
+  return (
+    <>
+      <Joyride
+        steps={steps}
+        run={run}
+        stepIndex={stepIndex}
+        continuous
+        showProgress
+        showSkipButton
+        callback={handleJoyrideCallback}
+        styles={{
+          options: {
+            primaryColor: 'hsl(var(--primary))',
+            textColor: 'hsl(var(--foreground))',
+            backgroundColor: 'hsl(var(--background))',
+            overlayColor: 'rgba(0, 0, 0, 0.5)',
+            arrowColor: 'hsl(var(--background))',
+            zIndex: 10000,
+          },
+          tooltip: {
+            borderRadius: '1.5rem',
+            padding: '1.5rem',
+            fontSize: '0.95rem',
+          },
+          tooltipContainer: {
+            textAlign: 'left',
+          },
+          buttonNext: {
+            backgroundColor: 'hsl(var(--primary))',
+            borderRadius: '0.75rem',
+            padding: '0.5rem 1.5rem',
+            fontSize: '0.9rem',
+          },
+          buttonBack: {
+            color: 'hsl(var(--muted-foreground))',
+            marginRight: '0.5rem',
+          },
+          buttonSkip: {
+            color: 'hsl(var(--muted-foreground))',
+          },
+        }}
+        locale={{
+          back: 'Back',
+          close: 'Close',
+          last: 'Finish',
+          next: 'Next',
+          skip: 'Skip Tutorial',
+        }}
+      />
+      {children}
+    </>
+  );
+}
+
+// Mascot component that can be used anywhere
+export function TutorialMascot({ message, position = 'bottom-right' }: { message?: string; position?: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left' }) {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    if (message) {
+      setShow(true);
+      const timer = setTimeout(() => setShow(false), 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [message]);
+
+  if (!show || !message) return null;
+
+  const positionClasses = {
+    'bottom-right': 'bottom-6 right-6',
+    'bottom-left': 'bottom-6 left-6',
+    'top-right': 'top-6 right-6',
+    'top-left': 'top-6 left-6',
+  };
+
+  return (
+    <div className={`fixed ${positionClasses[position]} z-50 flex items-end gap-3 slide-in-up`}>
+      <div className="glass-card rounded-modern p-4 max-w-xs shadow-lg elevation-5">
+        <p className="text-sm">{message}</p>
+      </div>
+      <img 
+        src="https://miaoda-site-img.s3cdn.medo.dev/images/f0f92e8a-9c10-4527-a79d-4d05d0018083.jpg" 
+        alt="Stella" 
+        className="w-16 h-16 rounded-full object-cover border-2 border-primary float"
+      />
+    </div>
+  );
+}
