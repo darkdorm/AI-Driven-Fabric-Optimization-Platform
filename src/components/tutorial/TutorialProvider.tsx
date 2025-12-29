@@ -3,8 +3,9 @@ import React from 'react';
 import Joyride, { CallBackProps, STATUS, Step, ACTIONS, EVENTS } from 'react-joyride';
 import { useAuth } from '@/contexts/AuthContext';
 import { updateProfile } from '@/db/api';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import LanguageSelector from './LanguageSelector';
 import { getTranslation, getVoiceLang, type Language } from './translations';
 
@@ -12,6 +13,7 @@ import { getTranslation, getVoiceLang, type Language } from './translations';
 const useSpeech = (language: Language = 'en') => {
   const [speaking, setSpeaking] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [voiceAvailable, setVoiceAvailable] = useState(true);
   const synthRef = useRef<boolean>(false);
 
   useEffect(() => {
@@ -90,10 +92,28 @@ const useSpeech = (language: Language = 'en') => {
       
       if (matchingVoice) {
         utterance.voice = matchingVoice;
-        console.log(`Selected voice: ${matchingVoice.name} (${matchingVoice.lang})`);
+        console.log(`✅ Selected voice: ${matchingVoice.name} (${matchingVoice.lang})`);
+        setVoiceAvailable(true);
       } else {
-        console.warn(`No voice found for language: ${langCode}`);
-        console.warn('Speech will use default voice (may not pronounce correctly)');
+        console.warn(`❌ No ${language.toUpperCase()} voice found for language: ${langCode}`);
+        console.warn('⚠️ Speech will use default voice (pronunciation will be INCORRECT)');
+        console.warn(`📥 Please install ${language === 'ta' ? 'Tamil' : language === 'te' ? 'Telugu' : 'language'} voice pack:`);
+        
+        if (language === 'ta' || language === 'te') {
+          const langName = language === 'ta' ? 'Tamil' : 'Telugu';
+          console.warn(`   • Android: Settings → Language & Input → Text-to-speech → Download ${langName}`);
+          console.warn(`   • iOS: Settings → Accessibility → Spoken Content → Voices → ${langName} (India)`);
+          console.warn(`   • Chrome: Settings → Languages → Add ${langName}`);
+          console.warn(`   • Windows: Settings → Time & Language → Speech → Add ${langName} voice`);
+          console.warn(`   • Or visit: /voice-diagnostic to check available voices`);
+          
+          // Don't speak if no proper voice found for Tamil/Telugu
+          console.warn(`🔇 Skipping speech for ${langName} to avoid incorrect pronunciation`);
+          setVoiceAvailable(false);
+          setSpeaking(false);
+          return; // Don't speak with wrong voice
+        }
+        setVoiceAvailable(true); // Allow English to speak even without perfect voice
       }
 
       utterance.onstart = () => setSpeaking(true);
@@ -128,7 +148,7 @@ const useSpeech = (language: Language = 'en') => {
     }
   };
 
-  return { speak, stop, speaking, voiceEnabled, toggleVoice };
+  return { speak, stop, speaking, voiceEnabled, toggleVoice, voiceAvailable };
 };
 
 // Extract plain text from tutorial content
@@ -496,7 +516,7 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
     return (saved as Language) || 'en';
   });
   
-  const { speak, stop, speaking, voiceEnabled, toggleVoice } = useSpeech(language);
+  const { speak, stop, speaking, voiceEnabled, toggleVoice, voiceAvailable } = useSpeech(language);
 
   // Save language preference
   useEffect(() => {
@@ -674,6 +694,26 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
         }}
       />
       
+      {/* Voice Not Available Alert */}
+      {run && !voiceAvailable && (language === 'ta' || language === 'te') && (
+        <Alert className="fixed top-20 right-6 z-[10001] w-96 border-yellow-500 bg-yellow-50 dark:bg-yellow-950 shadow-lg">
+          <AlertCircle className="h-4 w-4 text-yellow-600" />
+          <AlertTitle className="text-yellow-600">Voice Not Available</AlertTitle>
+          <AlertDescription className="text-yellow-600 text-sm">
+            {language === 'ta' ? 'Tamil' : 'Telugu'} voice is not installed. Voice narration is disabled to avoid incorrect pronunciation.
+            <div className="mt-2">
+              <a 
+                href="/voice-diagnostic" 
+                target="_blank"
+                className="underline font-semibold hover:text-yellow-700"
+              >
+                Check Voice Diagnostic →
+              </a>
+            </div>
+          </AlertDescription>
+        </Alert>
+      )}
+      
       {/* Language Selector - Always visible */}
       <LanguageSelector
         currentLanguage={language}
@@ -682,7 +722,7 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
       />
       
       {/* Voice Toggle Button - Shows during tutorial */}
-      {run && (
+      {run && voiceAvailable && (
         <Button
           onClick={toggleVoice}
           size="icon"
