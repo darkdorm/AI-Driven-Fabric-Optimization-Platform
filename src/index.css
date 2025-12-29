@@ -459,6 +459,253 @@ All colors MUST be HSL.
     animation-delay: 0.5s;
   }
 
+  /* Modern Glassmorphism Effects */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  }
+
+  .dark .glass-card {
+    background: rgba(30, 20, 50, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Modern Neumorphism */
+  .neuro {
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    box-shadow: 8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff;
+  }
+
+  .dark .neuro {
+    background: linear-gradient(145deg, #1a1a2e, #16213e);
+    box-shadow: 8px 8px 16px #0f0f1a, -8px -8px 16px #252542;
+  }
+
+  /* Modern Card Elevations */
+  .elevation-1 {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .elevation-2 {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .elevation-3 {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .elevation-4 {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .elevation-5 {
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Modern Backdrop Blur */
+  .backdrop-blur-sm {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .backdrop-blur-md {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .backdrop-blur-lg {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  /* Modern Gradient Overlays */
+  .gradient-overlay {
+    position: relative;
+  }
+
+  .gradient-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, 
+      hsla(var(--primary) / 0.1) 0%, 
+      hsla(var(--secondary) / 0.05) 100%);
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* Modern Border Styles */
+  .border-modern {
+    border: 1px solid hsla(var(--border) / 0.5);
+    border-bottom: 2px solid hsla(var(--primary) / 0.3);
+  }
+
+  .border-glow {
+    border: 1px solid transparent;
+    background: 
+      linear-gradient(white, white) padding-box,
+      linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary))) border-box;
+  }
+
+  .dark .border-glow {
+    background: 
+      linear-gradient(hsl(var(--background)), hsl(var(--background))) padding-box,
+      linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary))) border-box;
+  }
+
+  /* Modern Typography */
+  .text-modern {
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .text-display {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  /* Modern Spacing */
+  .section-modern {
+    padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2rem);
+  }
+
+  /* Modern Rounded Corners */
+  .rounded-modern {
+    border-radius: 1.5rem;
+  }
+
+  .rounded-modern-lg {
+    border-radius: 2rem;
+  }
+
+  /* Modern Button Styles */
+  .btn-modern {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .btn-modern::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .btn-modern:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  /* Modern Scroll Styles */
+  .scroll-modern {
+    scrollbar-width: thin;
+    scrollbar-color: hsla(var(--primary) / 0.3) transparent;
+  }
+
+  .scroll-modern::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scroll-modern::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scroll-modern::-webkit-scrollbar-thumb {
+    background: hsla(var(--primary) / 0.3);
+    border-radius: 3px;
+  }
+
+  .scroll-modern::-webkit-scrollbar-thumb:hover {
+    background: hsla(var(--primary) / 0.5);
+  }
+
+  /* Modern Grid Patterns */
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsla(var(--primary) / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsla(var(--primary) / 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Modern Dot Pattern */
+  .dot-pattern {
+    background-image: radial-gradient(hsla(var(--primary) / 0.1) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  /* Modern Mesh Gradient */
+  .mesh-gradient {
+    background: 
+      radial-gradient(at 0% 0%, hsla(var(--primary) / 0.2) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(var(--secondary) / 0.2) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(var(--accent) / 0.2) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(var(--warning) / 0.2) 0px, transparent 50%);
+  }
+
+  /* Modern Frosted Glass */
+  .frosted {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .dark .frosted {
+    background: rgba(30, 20, 50, 0.6);
+  }
+
+  /* Modern Hover Glow */
+  .hover-glow {
+    transition: all 0.3s ease;
+  }
+
+  .hover-glow:hover {
+    box-shadow: 
+      0 0 20px hsla(var(--primary) / 0.4),
+      0 0 40px hsla(var(--secondary) / 0.2),
+      0 8px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Modern Bento Grid */
+  .bento-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  /* Modern Aspect Ratios */
+  .aspect-modern {
+    aspect-ratio: 16 / 9;
+  }
+
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+
+  .aspect-portrait {
+    aspect-ratio: 3 / 4;
+  }
+
   /* Colorful Card Variants */
   .card-primary {
     background: linear-gradient(135deg, hsl(var(--primary) / 0.1) 0%, hsl(var(--primary) / 0.05) 100%);
