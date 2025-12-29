@@ -1,7 +1,93 @@
-import { useState, useEffect } from 'react';
-import Joyride, { CallBackProps, STATUS, Step } from 'react-joyride';
+import { useState, useEffect, useRef } from 'react';
+import React from 'react';
+import Joyride, { CallBackProps, STATUS, Step, ACTIONS, EVENTS } from 'react-joyride';
 import { useAuth } from '@/contexts/AuthContext';
 import { updateProfile } from '@/db/api';
+import { Volume2, VolumeX } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+// Voice synthesis helper
+const useSpeech = () => {
+  const [speaking, setSpeaking] = useState(false);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const synthRef = useRef<SpeechSynthesis | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      synthRef.current = window.speechSynthesis;
+    }
+  }, []);
+
+  const speak = (text: string) => {
+    if (!synthRef.current || !voiceEnabled) return;
+
+    // Cancel any ongoing speech
+    synthRef.current.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    
+    // Configure voice settings
+    utterance.rate = 1.1; // Slightly faster for demo
+    utterance.pitch = 1.1; // Slightly higher pitch for friendly tone
+    utterance.volume = 0.9;
+
+    // Try to use a female voice
+    const voices = synthRef.current.getVoices();
+    const femaleVoice = voices.find(voice => 
+      voice.name.includes('Female') || 
+      voice.name.includes('Samantha') ||
+      voice.name.includes('Victoria') ||
+      voice.name.includes('Karen') ||
+      voice.name.includes('Google UK English Female')
+    );
+    
+    if (femaleVoice) {
+      utterance.voice = femaleVoice;
+    }
+
+    utterance.onstart = () => setSpeaking(true);
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+
+    synthRef.current.speak(utterance);
+  };
+
+  const stop = () => {
+    if (synthRef.current) {
+      synthRef.current.cancel();
+      setSpeaking(false);
+    }
+  };
+
+  const toggleVoice = () => {
+    setVoiceEnabled(prev => !prev);
+    if (voiceEnabled) {
+      stop();
+    }
+  };
+
+  return { speak, stop, speaking, voiceEnabled, toggleVoice };
+};
+
+// Extract plain text from tutorial content
+const extractTextFromContent = (content: React.ReactNode): string => {
+  if (typeof content === 'string') return content;
+  
+  // For JSX elements, extract text content
+  if (React.isValidElement(content)) {
+    const props = content.props as any;
+    if (props.children) {
+      if (Array.isArray(props.children)) {
+        return props.children
+          .map((child: any) => extractTextFromContent(child))
+          .join(' ');
+      }
+      return extractTextFromContent(props.children);
+    }
+  }
+  
+  return '';
+};
 
 // Tutorial steps for each page
 export const dashboardSteps: Step[] = [
@@ -239,6 +325,7 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
   const [run, setRun] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
   const [filteredSteps, setFilteredSteps] = useState<Step[]>(steps);
+  const { speak, stop, speaking, voiceEnabled, toggleVoice } = useSpeech();
 
   // Filter steps based on visible elements
   useEffect(() => {
@@ -262,7 +349,7 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
     };
 
     // Filter steps after a short delay to ensure DOM is ready
-    const timer = setTimeout(filterVisibleSteps, 500);
+    const timer = setTimeout(filterVisibleSteps, 300); // Reduced from 500ms
     return () => clearTimeout(timer);
   }, [steps]);
 
@@ -275,15 +362,33 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
     if (!completed && user) {
       const timer = setTimeout(() => {
         setRun(true);
-      }, 1500); // Increased delay to let page fully load
+      }, 800); // Reduced from 1500ms for faster demo
       return () => clearTimeout(timer);
     }
   }, [user, page]);
 
+  // Speak current step content
+  useEffect(() => {
+    if (run && filteredSteps[stepIndex]) {
+      const currentStep = filteredSteps[stepIndex];
+      const text = extractTextFromContent(currentStep.content);
+      
+      // Add a small delay before speaking to sync with tooltip appearance
+      const timer = setTimeout(() => {
+        speak(text);
+      }, 300);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [stepIndex, run, filteredSteps, speak]);
+
   const handleJoyrideCallback = (data: CallBackProps) => {
-    const { status, index, action } = data;
+    const { status, index, action, type } = data;
     
     if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status as any)) {
+      // Stop any ongoing speech
+      stop();
+      
       // Mark tutorial as completed
       localStorage.setItem(`tutorial_${page}_completed`, 'true');
       setRun(false);
@@ -293,13 +398,21 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
       if (page === 'dashboard' && user) {
         updateProfile(user.id, { tutorial_completed: true }).catch(console.error);
       }
-    } else if (action === 'next' || action === 'prev') {
-      setStepIndex(index + (action === 'next' ? 1 : -1));
+    } else if (type === EVENTS.STEP_AFTER) {
+      // Stop speech when moving to next/previous step
+      stop();
+      
+      if (action === ACTIONS.NEXT) {
+        setStepIndex(index + 1);
+      } else if (action === ACTIONS.PREV) {
+        setStepIndex(index - 1);
+      }
     }
   };
 
   // Function to restart tutorial (can be called from help button)
   const restartTutorial = () => {
+    stop(); // Stop any ongoing speech
     setStepIndex(0);
     setRun(true);
   };
@@ -365,6 +478,24 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
           skip: 'Skip Tutorial',
         }}
       />
+      
+      {/* Voice Toggle Button - Shows during tutorial */}
+      {run && (
+        <Button
+          onClick={toggleVoice}
+          size="icon"
+          variant={voiceEnabled ? "default" : "outline"}
+          className="fixed bottom-24 right-6 z-[10001] w-12 h-12 rounded-full shadow-lg hover-glow"
+          title={voiceEnabled ? "Mute voice" : "Enable voice"}
+        >
+          {voiceEnabled ? (
+            <Volume2 className={`w-5 h-5 ${speaking ? 'animate-pulse' : ''}`} />
+          ) : (
+            <VolumeX className="w-5 h-5" />
+          )}
+        </Button>
+      )}
+      
       {children}
     </>
   );
