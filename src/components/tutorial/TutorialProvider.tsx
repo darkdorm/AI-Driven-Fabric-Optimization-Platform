@@ -61,9 +61,11 @@ export const dashboardSteps: Step[] = [
       <div className="space-y-2">
         <p className="font-semibold">🎨 Dress Models</p>
         <p className="text-sm">These are predefined dress templates. Each shows required fabrics and what you currently have. Green means ready to make!</p>
+        <p className="text-xs text-muted-foreground mt-2">💡 Tip: This sidebar is visible on larger screens (desktop view)</p>
       </div>
     ),
-    placement: 'top',
+    placement: 'left',
+    disableBeacon: true,
   },
   {
     target: '[data-tour="sidebar-inventory"]',
@@ -236,6 +238,33 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
   const { user } = useAuth();
   const [run, setRun] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
+  const [filteredSteps, setFilteredSteps] = useState<Step[]>(steps);
+
+  // Filter steps based on visible elements
+  useEffect(() => {
+    const filterVisibleSteps = () => {
+      const visibleSteps = steps.filter(step => {
+        // Always include center-placed steps (welcome messages)
+        if (step.placement === 'center' || step.target === 'body') {
+          return true;
+        }
+        
+        // Check if target element exists and is visible
+        const target = document.querySelector(step.target as string);
+        if (!target) return false;
+        
+        // Check if element is visible (not display: none or hidden)
+        const style = window.getComputedStyle(target);
+        return style.display !== 'none' && style.visibility !== 'hidden';
+      });
+      
+      setFilteredSteps(visibleSteps);
+    };
+
+    // Filter steps after a short delay to ensure DOM is ready
+    const timer = setTimeout(filterVisibleSteps, 500);
+    return () => clearTimeout(timer);
+  }, [steps]);
 
   useEffect(() => {
     // Check if user has completed tutorial for this page
@@ -246,7 +275,7 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
     if (!completed && user) {
       const timer = setTimeout(() => {
         setRun(true);
-      }, 1000); // Delay to let page load
+      }, 1500); // Increased delay to let page fully load
       return () => clearTimeout(timer);
     }
   }, [user, page]);
@@ -286,12 +315,16 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
   return (
     <>
       <Joyride
-        steps={steps}
+        steps={filteredSteps}
         run={run}
         stepIndex={stepIndex}
         continuous
         showProgress
         showSkipButton
+        scrollToFirstStep
+        disableScrolling={false}
+        spotlightClicks
+        disableOverlayClose
         callback={handleJoyrideCallback}
         styles={{
           options: {

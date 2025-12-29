@@ -276,7 +276,7 @@ export default function DashboardEnhanced() {
 
         {/* Key Metrics */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Card className="glass-card card-primary" data-tour="total-fabrics hover-glow slide-in-up shimmer rounded-modern elevation-3">
+          <Card className="glass-card card-primary hover-glow slide-in-up shimmer rounded-modern elevation-3" data-tour="total-fabrics">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium text-modern">Total Fabrics</CardTitle>
               <Package className="h-4 w-4 text-primary float" />
@@ -289,7 +289,7 @@ export default function DashboardEnhanced() {
             </CardContent>
           </Card>
 
-          <Card className="glass-card card-secondary hover-glow slide-in-up delay-100 shimmer rounded-modern elevation-3">
+          <Card className="glass-card card-secondary hover-glow slide-in-up delay-100 shimmer rounded-modern elevation-3" data-tour="available-fabrics">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Available Fabric</CardTitle>
               <Scissors className="h-4 w-4 text-secondary heartbeat" />
@@ -315,7 +315,7 @@ export default function DashboardEnhanced() {
             </CardContent>
           </Card>
 
-          <Card className="glass-card card-success hover-glow slide-in-up delay-300 shimmer rounded-modern elevation-3">
+          <Card className="glass-card card-success hover-glow slide-in-up delay-300 shimmer rounded-modern elevation-3" data-tour="production-count">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Garments Produced</CardTitle>
               <Shirt className="h-4 w-4 text-secondary sparkle" />
