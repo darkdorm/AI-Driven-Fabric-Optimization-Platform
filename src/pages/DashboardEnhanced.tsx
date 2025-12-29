@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import TutorialProvider, { getDashboardSteps } from "@/components/tutorial/TutorialProvider";
 import HelpButton from "@/components/tutorial/HelpButton";
+import FabricMergeDemo from "@/components/production/FabricMergeDemo";
 import { useAuth } from '@/contexts/AuthContext';
 import { getDashboardStats, getFabrics, getProductionRecords, getGarmentTemplates } from '@/db/api';
 import type { DashboardStats, Fabric, ProductionRecord, GarmentTemplate } from '@/types/types';
@@ -94,6 +95,8 @@ export default function DashboardEnhanced() {
   const [recentProduction, setRecentProduction] = useState<ProductionRecord[]>([]);
   const [garmentTemplates, setGarmentTemplates] = useState<GarmentTemplate[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showMergeDemo, setShowMergeDemo] = useState(false);
+  const [selectedGarment, setSelectedGarment] = useState<{ name: string; requiredMeters: number; fabrics: Fabric[] } | null>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -194,8 +197,33 @@ export default function DashboardEnhanced() {
         </div>
         
         <div className="space-y-3">
-          {modelAvailability.map((item, index) => (
-            <Card key={index} className={item.canCreate ? 'glass-card border-success hover-glow glow slide-in-left rounded-modern elevation-3' : 'glass-card border-destructive hover-glow slide-in-left rounded-modern elevation-3'}>
+          {modelAvailability.map((item, index) => {
+            const handleCardClick = () => {
+              if (item.canCreate) {
+                // Find fabrics that can be used for this garment
+                const suitableFabrics = fabrics.filter(f => 
+                  f.is_available && 
+                  f.width_meters >= item.model.minWidth
+                ).slice(0, Math.ceil(item.model.requiredMeters / 2)); // Get some sample fabrics
+                
+                setSelectedGarment({
+                  name: item.model.name,
+                  requiredMeters: item.model.requiredMeters,
+                  fabrics: suitableFabrics
+                });
+                setShowMergeDemo(true);
+              }
+            };
+
+            return (
+            <Card 
+              key={index} 
+              className={`
+                ${item.canCreate ? 'glass-card border-success hover-glow glow slide-in-left rounded-modern elevation-3 cursor-pointer' : 'glass-card border-destructive hover-glow slide-in-left rounded-modern elevation-3'}
+                ${item.canCreate ? 'hover:scale-105 transition-transform' : ''}
+              `}
+              onClick={handleCardClick}
+            >
               <CardContent className="p-4">
                 <div className="space-y-3">
                   {/* Image and Title */}
@@ -207,6 +235,11 @@ export default function DashboardEnhanced() {
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />
+                      {item.canCreate && (
+                        <div className="absolute inset-0 bg-black/0 hover:bg-black/10 transition-colors flex items-center justify-center">
+                          <Sparkles className="w-6 h-6 text-white opacity-0 hover:opacity-100 transition-opacity" />
+                        </div>
+                      )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
@@ -223,6 +256,11 @@ export default function DashboardEnhanced() {
                       <p className="text-xs text-muted-foreground">
                         Width ≥{item.model.minWidth}m
                       </p>
+                      {item.canCreate && (
+                        <p className="text-xs text-primary font-medium mt-1 animate-pulse">
+                          Click to see merge demo →
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -254,7 +292,8 @@ export default function DashboardEnhanced() {
                 </div>
               </CardContent>
             </Card>
-          ))}
+            );
+          })}
         </div>
 
         <Link to="/inventory">
@@ -508,6 +547,20 @@ export default function DashboardEnhanced() {
       </div>
     </div>
     <HelpButton page="dashboard" />
+
+    {/* Fabric Merge Demo Dialog */}
+    {selectedGarment && (
+      <FabricMergeDemo
+        open={showMergeDemo}
+        onClose={() => {
+          setShowMergeDemo(false);
+          setSelectedGarment(null);
+        }}
+        garmentName={selectedGarment.name}
+        requiredMeters={selectedGarment.requiredMeters}
+        selectedFabrics={selectedGarment.fabrics}
+      />
+    )}
     </TutorialProvider>
   );
 }
