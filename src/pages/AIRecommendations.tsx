@@ -104,9 +104,9 @@ export default function AIRecommendations() {
 
   if (loading) {
     return (
-      <div className="p-6 space-y-6">
+      <div className="section-modern mesh-gradient min-h-screen scroll-modern">
         <Skeleton className="h-8 w-64 bg-muted" />
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="bento-grid gap-4 lg:grid-cols-2">
           {[...Array(4)].map((_, i) => (
             <Skeleton key={i} className="h-48 bg-muted" />
           ))}
@@ -116,10 +116,10 @@ export default function AIRecommendations() {
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="section-modern mesh-gradient min-h-screen scroll-modern">
       <div>
-        <h1 className="text-3xl font-bold text-foreground">AI Recommendations</h1>
-        <p className="text-muted-foreground mt-1">
+        <h1 className="text-display gradient-text sparkle text-modern">AI Recommendations</h1>
+        <p className="text-muted-foreground mt-1 text-lg fade-in delay-100">
           Intelligent fabric optimization and design suggestions
         </p>
       </div>
@@ -135,41 +135,41 @@ export default function AIRecommendations() {
       ) : (
         <>
           {/* Summary Stats */}
-          <div className="grid gap-4 md:grid-cols-3">
-            <Card>
+          <div className="bento-grid gap-4 md:grid-cols-3">
+            <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Available Fabrics</CardTitle>
                 <Sparkles className="h-4 w-4 text-primary" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-foreground">{fabrics.length}</div>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-xs text-muted-foreground mt-1 text-lg fade-in delay-100">
                   Ready for production
                 </p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Recommendations</CardTitle>
                 <TrendingUp className="h-4 w-4 text-secondary" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-foreground">{recommendations.length}</div>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-xs text-muted-foreground mt-1 text-lg fade-in delay-100">
                   Optimal combinations found
                 </p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Similar Groups</CardTitle>
                 <Scissors className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-foreground">{similarGroups.length}</div>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-xs text-muted-foreground mt-1 text-lg fade-in delay-100">
                   Fabric combinations
                 </p>
               </CardContent>
@@ -177,7 +177,7 @@ export default function AIRecommendations() {
           </div>
 
           {/* Top Recommendations */}
-          <Card>
+          <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
             <CardHeader>
               <CardTitle>Top Recommendations</CardTitle>
               <CardDescription>
@@ -251,7 +251,7 @@ export default function AIRecommendations() {
 
           {/* Similar Fabric Groups */}
           {similarGroups.length > 0 && (
-            <Card>
+            <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
               <CardHeader>
                 <CardTitle>Similar Fabric Groups</CardTitle>
                 <CardDescription>

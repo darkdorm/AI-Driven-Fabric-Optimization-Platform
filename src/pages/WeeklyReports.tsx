@@ -135,7 +135,7 @@ export default function WeeklyReports() {
 
   if (loading) {
     return (
-      <div className="p-6 space-y-6">
+      <div className="section-modern mesh-gradient min-h-screen scroll-modern">
         <Skeleton className="h-8 w-64 bg-muted" />
         <div className="space-y-4">
           {[...Array(3)].map((_, i) => (
@@ -147,11 +147,11 @@ export default function WeeklyReports() {
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="section-modern mesh-gradient min-h-screen scroll-modern">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Weekly Reports</h1>
-          <p className="text-muted-foreground mt-1">
+          <h1 className="text-display gradient-text sparkle text-modern">Weekly Reports</h1>
+          <p className="text-muted-foreground mt-1 text-lg fade-in delay-100">
             Track weekly fabric usage and production metrics
           </p>
         </div>
@@ -162,7 +162,7 @@ export default function WeeklyReports() {
       </div>
 
       {reports.length === 0 ? (
-        <Card>
+        <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
           <CardContent className="flex flex-col items-center justify-center py-12">
             <BarChart3 className="w-12 h-12 text-muted-foreground mb-4" />
             <p className="text-lg font-medium text-foreground">No reports yet</p>
@@ -200,7 +200,7 @@ export default function WeeklyReports() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  <div className="bento-grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     <div className="flex items-start gap-3 p-3 rounded-lg bg-accent">
                       <Package className="w-5 h-5 text-muted-foreground mt-0.5" />
                       <div>

@@ -70,7 +70,7 @@ export default function AdminPanel() {
 
   if (loading) {
     return (
-      <div className="p-6 space-y-6">
+      <div className="section-modern mesh-gradient min-h-screen scroll-modern">
         <Skeleton className="h-8 w-64 bg-muted" />
         <div className="space-y-4">
           {[...Array(5)].map((_, i) => (
@@ -85,50 +85,50 @@ export default function AdminPanel() {
   const userCount = profiles.filter(p => p.role === 'user').length;
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="section-modern mesh-gradient min-h-screen scroll-modern">
       <div>
-        <h1 className="text-3xl font-bold text-foreground">Admin Panel</h1>
-        <p className="text-muted-foreground mt-1">
+        <h1 className="text-display gradient-text sparkle text-modern">Admin Panel</h1>
+        <p className="text-muted-foreground mt-1 text-lg fade-in delay-100">
           Manage users and system settings
         </p>
       </div>
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card>
+      <div className="bento-grid gap-4 md:grid-cols-3">
+        <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Users</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-foreground">{profiles.length}</div>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-xs text-muted-foreground mt-1 text-lg fade-in delay-100">
               Registered accounts
             </p>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Administrators</CardTitle>
             <Shield className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-primary">{adminCount}</div>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-xs text-muted-foreground mt-1 text-lg fade-in delay-100">
               Admin accounts
             </p>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Regular Users</CardTitle>
             <Users className="h-4 w-4 text-secondary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-secondary">{userCount}</div>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-xs text-muted-foreground mt-1 text-lg fade-in delay-100">
               User accounts
             </p>
           </CardContent>
@@ -136,7 +136,7 @@ export default function AdminPanel() {
       </div>
 
       {/* User Management */}
-      <Card>
+      <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
         <CardHeader>
           <CardTitle>User Management</CardTitle>
           <CardDescription>
@@ -197,7 +197,7 @@ export default function AdminPanel() {
       </Card>
 
       {/* System Info */}
-      <Card>
+      <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
         <CardHeader>
           <CardTitle>System Information</CardTitle>
           <CardDescription>

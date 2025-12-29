@@ -199,9 +199,9 @@ export default function Customers() {
 
   if (loading) {
     return (
-      <div className="p-6 space-y-6">
+      <div className="section-modern mesh-gradient min-h-screen scroll-modern">
         <Skeleton className="h-8 w-64 bg-muted" />
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="bento-grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[...Array(6)].map((_, i) => (
             <Skeleton key={i} className="h-64 bg-muted" />
           ))}
@@ -211,11 +211,11 @@ export default function Customers() {
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="section-modern mesh-gradient min-h-screen scroll-modern">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Customer Measurements</h1>
-          <p className="text-muted-foreground mt-1">
+          <h1 className="text-display gradient-text sparkle text-modern">Customer Measurements</h1>
+          <p className="text-muted-foreground mt-1 text-lg fade-in delay-100">
             Manage customer profiles and body measurements
           </p>
         </div>
@@ -224,7 +224,7 @@ export default function Customers() {
           if (!open) resetForm();
         }}>
           <DialogTrigger asChild>
-            <Button>
+            <Button className="btn-modern rounded-modern hover-glow">
               <Plus className="w-4 h-4 mr-2" />
               Add Customer
             </Button>
@@ -483,7 +483,7 @@ export default function Customers() {
       </div>
 
       {customers.length === 0 ? (
-        <Card>
+        <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
           <CardContent className="flex flex-col items-center justify-center py-12">
             <Users className="w-12 h-12 text-muted-foreground mb-4" />
             <p className="text-lg font-medium text-foreground">No customers yet</p>
@@ -491,7 +491,7 @@ export default function Customers() {
           </CardContent>
         </Card>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="bento-grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {customers.map((customer) => (
             <Card key={customer.id}>
               <CardHeader>

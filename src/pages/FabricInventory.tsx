@@ -176,7 +176,7 @@ export default function FabricInventory() {
 
   if (loading) {
     return (
-      <div className="p-6 space-y-6">
+      <div className="p-6 space-y-6 mesh-gradient min-h-screen">
         <Skeleton className="h-8 w-64 bg-muted" />
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[...Array(6)].map((_, i) => (
@@ -188,11 +188,11 @@ export default function FabricInventory() {
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="section-modern mesh-gradient min-h-screen scroll-modern">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Fabric Inventory</h1>
-          <p className="text-muted-foreground mt-1">
+          <h1 className="text-display gradient-text sparkle text-modern">Fabric Inventory</h1>
+          <p className="text-muted-foreground mt-1 text-lg fade-in delay-100">
             Manage your fabric collection
           </p>
         </div>
@@ -201,12 +201,12 @@ export default function FabricInventory() {
           if (!open) resetForm();
         }}>
           <DialogTrigger asChild>
-            <Button>
+            <Button className="btn-modern rounded-modern hover-glow shimmer">
               <Plus className="w-4 h-4 mr-2" />
               Add Fabric
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto glass-card rounded-modern-lg scroll-modern">
             <DialogHeader>
               <DialogTitle>{editingFabric ? 'Edit Fabric' : 'Add New Fabric'}</DialogTitle>
               <DialogDescription>
@@ -381,7 +381,7 @@ export default function FabricInventory() {
           </CardContent>
         </Card>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="bento-grid">
           {fabrics.map((fabric) => (
             <Card key={fabric.id}>
               <CardHeader>

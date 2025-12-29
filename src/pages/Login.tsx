@@ -97,40 +97,40 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-accent via-background to-secondary/10 p-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
+    <div className="min-h-screen flex items-center justify-center mesh-gradient animated-gradient p-4">
+      <div className="w-full max-w-md slide-in-up">
+        <div className="text-center mb-8 fade-in">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <Leaf className="w-10 h-10 text-primary" />
-            <Sparkles className="w-8 h-8 text-secondary" />
+            <Leaf className="w-10 h-10 text-primary float" />
+            <Sparkles className="w-8 h-8 text-secondary sparkle" />
           </div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">
+          <h1 className="text-display gradient-text text-modern mb-2">
             AI Fabric Optimization
           </h1>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground text-lg">
             Sustainable Apparel Design Platform
           </p>
         </div>
 
-        <Card>
+        <Card className="glass-card rounded-modern-lg elevation-5 hover-glow">
           <CardHeader>
-            <CardTitle>Welcome</CardTitle>
+            <CardTitle className="text-modern gradient-text-accent">Welcome</CardTitle>
             <CardDescription>
               Sign in to your account or create a new one
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Tabs defaultValue="signin" className="w-full">
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="signin">Sign In</TabsTrigger>
-                <TabsTrigger value="signup">Sign Up</TabsTrigger>
+              <TabsList className="grid w-full grid-cols-2 glass rounded-modern">
+                <TabsTrigger value="signin" className="rounded-modern">Sign In</TabsTrigger>
+                <TabsTrigger value="signup" className="rounded-modern">Sign Up</TabsTrigger>
               </TabsList>
               
               <TabsContent value="signin">
                 <form onSubmit={handleSignIn} className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="signin-username">Username</Label>
-                    <Input
+                    <Input className="border-modern rounded-modern"
                       id="signin-username"
                       type="text"
                       placeholder="Enter your username"
@@ -141,7 +141,7 @@ export default function Login() {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="signin-password">Password</Label>
-                    <Input
+                    <Input className="border-modern rounded-modern"
                       id="signin-password"
                       type="password"
                       placeholder="Enter your password"
@@ -150,7 +150,7 @@ export default function Login() {
                       required
                     />
                   </div>
-                  <Button type="submit" className="w-full" disabled={loading}>
+                  <Button className="btn-modern rounded-modern hover-glow w-full" type="submit" disabled={loading}>
                     {loading ? 'Signing In...' : 'Sign In'}
                   </Button>
                 </form>
@@ -160,7 +160,7 @@ export default function Login() {
                 <form onSubmit={handleSignUp} className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="signup-username">Username</Label>
-                    <Input
+                    <Input className="border-modern rounded-modern"
                       id="signup-username"
                       type="text"
                       placeholder="Choose a username"
@@ -174,7 +174,7 @@ export default function Login() {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="signup-password">Password</Label>
-                    <Input
+                    <Input className="border-modern rounded-modern"
                       id="signup-password"
                       type="password"
                       placeholder="Create a password"

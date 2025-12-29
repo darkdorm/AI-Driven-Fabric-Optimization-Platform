@@ -164,7 +164,7 @@ export default function ProductionTracking() {
 
   if (loading) {
     return (
-      <div className="p-6 space-y-6">
+      <div className="section-modern mesh-gradient min-h-screen scroll-modern">
         <Skeleton className="h-8 w-64 bg-muted" />
         <div className="space-y-4">
           {[...Array(5)].map((_, i) => (
@@ -181,11 +181,11 @@ export default function ProductionTracking() {
   const totalCostReduction = records.reduce((sum, r) => sum + r.cost_reduction, 0);
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="section-modern mesh-gradient min-h-screen scroll-modern">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Production Tracking</h1>
-          <p className="text-muted-foreground mt-1">
+          <h1 className="text-display gradient-text sparkle text-modern">Production Tracking</h1>
+          <p className="text-muted-foreground mt-1 text-lg fade-in delay-100">
             Record and monitor garment production
           </p>
         </div>
@@ -330,54 +330,54 @@ export default function ProductionTracking() {
       </div>
 
       {/* Summary Stats */}
-      <div className="grid gap-4 md:grid-cols-4">
-        <Card>
+      <div className="bento-grid gap-4 md:grid-cols-4">
+        <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Produced</CardTitle>
             <ClipboardList className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-foreground">{totalProduced}</div>
-            <p className="text-xs text-muted-foreground mt-1">Garments</p>
+            <p className="text-xs text-muted-foreground mt-1 text-lg fade-in delay-100">Garments</p>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Fabric Used</CardTitle>
             <ClipboardList className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-foreground">{totalFabricUsed.toFixed(2)}m</div>
-            <p className="text-xs text-muted-foreground mt-1">Total meters</p>
+            <p className="text-xs text-muted-foreground mt-1 text-lg fade-in delay-100">Total meters</p>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Fabric Saved</CardTitle>
             <Leaf className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-primary">{totalFabricSaved.toFixed(2)}m</div>
-            <p className="text-xs text-muted-foreground mt-1">Waste reduction</p>
+            <p className="text-xs text-muted-foreground mt-1 text-lg fade-in delay-100">Waste reduction</p>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Cost Saved</CardTitle>
             <DollarSign className="h-4 w-4 text-secondary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-secondary">${totalCostReduction.toFixed(2)}</div>
-            <p className="text-xs text-muted-foreground mt-1">Total savings</p>
+            <p className="text-xs text-muted-foreground mt-1 text-lg fade-in delay-100">Total savings</p>
           </CardContent>
         </Card>
       </div>
 
       {/* Production Records */}
-      <Card>
+      <Card className="glass-card rounded-modern elevation-3 hover-glow slide-in-up">
         <CardHeader>
           <CardTitle>Production History</CardTitle>
           <CardDescription>All recorded production activities</CardDescription>

@@ -48,7 +48,7 @@ function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate
               'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
               isActive
                 ? 'bg-primary text-primary-foreground'
-                : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
+                : 'text-sidebar-foreground hover:frosted-accent hover:text-sidebar-accent-foreground'
             )}
           >
             <item.icon className="w-5 h-5" />
@@ -65,7 +65,7 @@ function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate
             'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
             location.pathname === '/admin'
               ? 'bg-primary text-primary-foreground'
-              : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
+              : 'text-sidebar-foreground hover:frosted-accent hover:text-sidebar-accent-foreground'
           )}
         >
           <Settings className="w-5 h-5" />
@@ -78,13 +78,13 @@ function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate
 
 function Sidebar() {
   return (
-    <div className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-sidebar border-r border-sidebar-border">
+    <div className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 frosted border-r border-sidebar-border">
       <div className="flex flex-col flex-1 min-h-0">
         <div className="flex items-center gap-2 h-16 px-6 border-b border-sidebar-border">
           <Leaf className="w-6 h-6 text-primary" />
           <span className="font-semibold text-sidebar-foreground">Fabric AI</span>
         </div>
-        <div className="flex-1 flex flex-col pt-5 pb-4 overflow-y-auto px-3">
+        <div className="flex-1 flex flex-col pt-5 pb-4 overflow-y-auto scroll-modern px-3">
           <NavLinks />
         </div>
       </div>
@@ -97,7 +97,7 @@ function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-background border-b border-border">
+    <header className="sticky top-0 z-40 mesh-gradient border-b border-border">
       <div className="flex items-center justify-between h-16 px-4 lg:px-6">
         <div className="flex items-center gap-4">
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -148,7 +148,7 @@ function Header() {
 
 export default function MainLayout({ children }: MainLayoutProps) {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen mesh-gradient">
       <Sidebar />
       <div className="lg:pl-64 flex flex-col min-h-screen">
         <Header />
