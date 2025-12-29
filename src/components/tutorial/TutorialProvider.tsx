@@ -5,16 +5,18 @@ import { useAuth } from '@/contexts/AuthContext';
 import { updateProfile } from '@/db/api';
 import { Volume2, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import LanguageSelector from './LanguageSelector';
+import { getTranslation, getVoiceLang, type Language } from './translations';
 
 // Voice synthesis helper
-const useSpeech = () => {
+const useSpeech = (language: Language = 'en') => {
   const [speaking, setSpeaking] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
-  const synthRef = useRef<SpeechSynthesis | null>(null);
+  const synthRef = useRef<boolean>(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      synthRef.current = window.speechSynthesis;
+      synthRef.current = true;
     }
   }, []);
 
@@ -22,7 +24,7 @@ const useSpeech = () => {
     if (!synthRef.current || !voiceEnabled) return;
 
     // Cancel any ongoing speech
-    synthRef.current.cancel();
+    window.speechSynthesis.cancel();
 
     const utterance = new SpeechSynthesisUtterance(text);
     
@@ -30,31 +32,34 @@ const useSpeech = () => {
     utterance.rate = 1.1; // Slightly faster for demo
     utterance.pitch = 1.1; // Slightly higher pitch for friendly tone
     utterance.volume = 0.9;
+    utterance.lang = getVoiceLang(language); // Set language
 
-    // Try to use a female voice
-    const voices = synthRef.current.getVoices();
-    const femaleVoice = voices.find(voice => 
-      voice.name.includes('Female') || 
-      voice.name.includes('Samantha') ||
-      voice.name.includes('Victoria') ||
-      voice.name.includes('Karen') ||
-      voice.name.includes('Google UK English Female')
+    // Try to use a voice matching the selected language
+    const voices = window.speechSynthesis.getVoices();
+    const langCode = getVoiceLang(language);
+    
+    // Find voice matching language
+    const matchingVoice = voices.find(voice => 
+      voice.lang.startsWith(langCode.split('-')[0]) && 
+      (voice.name.includes('Female') || voice.name.includes('female'))
+    ) || voices.find(voice => 
+      voice.lang.startsWith(langCode.split('-')[0])
     );
     
-    if (femaleVoice) {
-      utterance.voice = femaleVoice;
+    if (matchingVoice) {
+      utterance.voice = matchingVoice;
     }
 
     utterance.onstart = () => setSpeaking(true);
     utterance.onend = () => setSpeaking(false);
     utterance.onerror = () => setSpeaking(false);
 
-    synthRef.current.speak(utterance);
+    window.speechSynthesis.speak(utterance);
   };
 
   const stop = () => {
-    if (synthRef.current) {
-      synthRef.current.cancel();
+    if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
       setSpeaking(false);
     }
   };
@@ -89,8 +94,111 @@ const extractTextFromContent = (content: React.ReactNode): string => {
   return '';
 };
 
+// Generate tutorial steps based on language
+export const getDashboardSteps = (lang: Language = 'en'): Step[] => {
+  const t = getTranslation(lang).dashboard;
+  
+  return [
+    {
+      target: 'body',
+      content: (
+        <div className="space-y-3">
+          <div className="flex items-start gap-3">
+            <img 
+              src="https://miaoda-site-img.s3cdn.medo.dev/images/f0f92e8a-9c10-4527-a79d-4d05d0018083.jpg" 
+              alt="Guide" 
+              className="w-16 h-16 rounded-full object-cover border-2 border-primary"
+            />
+            <div>
+              <h3 className="font-bold text-lg text-primary">{t.welcome.title}</h3>
+              <p className="text-sm mt-1">{t.welcome.message}</p>
+            </div>
+          </div>
+        </div>
+      ),
+      placement: 'center',
+      disableBeacon: true,
+    },
+    {
+      target: '[data-tour="total-fabrics"]',
+      content: (
+        <div className="space-y-2">
+          <p className="font-semibold">{t.totalFabrics.title}</p>
+          <p className="text-sm">{t.totalFabrics.message}</p>
+        </div>
+      ),
+      placement: 'bottom',
+    },
+    {
+      target: '[data-tour="available-fabrics"]',
+      content: (
+        <div className="space-y-2">
+          <p className="font-semibold">{t.availableFabrics.title}</p>
+          <p className="text-sm">{t.availableFabrics.message}</p>
+        </div>
+      ),
+      placement: 'bottom',
+    },
+    {
+      target: '[data-tour="production-count"]',
+      content: (
+        <div className="space-y-2">
+          <p className="font-semibold">{t.productionCount.title}</p>
+          <p className="text-sm">{t.productionCount.message}</p>
+        </div>
+      ),
+      placement: 'bottom',
+    },
+    {
+      target: '[data-tour="dress-models"]',
+      content: (
+        <div className="space-y-2">
+          <p className="font-semibold">{t.dressModels.title}</p>
+          <p className="text-sm">{t.dressModels.message}</p>
+          <p className="text-xs text-muted-foreground mt-2">{t.dressModels.tip}</p>
+        </div>
+      ),
+      placement: 'left',
+      disableBeacon: true,
+    },
+    {
+      target: '[data-tour="sidebar-inventory"]',
+      content: (
+        <div className="space-y-2">
+          <p className="font-semibold">{t.inventory.title}</p>
+          <p className="text-sm">{t.inventory.message}</p>
+        </div>
+      ),
+      placement: 'right',
+    },
+    {
+      target: '[data-tour="sidebar-ai"]',
+      content: (
+        <div className="space-y-2">
+          <p className="font-semibold">{t.aiRecommendations.title}</p>
+          <p className="text-sm">{t.aiRecommendations.message}</p>
+        </div>
+      ),
+      placement: 'right',
+    },
+    {
+      target: '[data-tour="sidebar-production"]',
+      content: (
+        <div className="space-y-2">
+          <p className="font-semibold">{t.production.title}</p>
+          <p className="text-sm">{t.production.message}</p>
+        </div>
+      ),
+      placement: 'right',
+    },
+  ];
+};
+
+// Keep original for backward compatibility
+export const dashboardSteps: Step[] = getDashboardSteps('en');
+
 // Tutorial steps for each page
-export const dashboardSteps: Step[] = [
+export const dashboardSteps_old: Step[] = [
   {
     target: 'body',
     content: (
@@ -325,7 +433,37 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
   const [run, setRun] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
   const [filteredSteps, setFilteredSteps] = useState<Step[]>(steps);
-  const { speak, stop, speaking, voiceEnabled, toggleVoice } = useSpeech();
+  const [language, setLanguage] = useState<Language>(() => {
+    // Load language from localStorage
+    const saved = localStorage.getItem('tutorial_language');
+    return (saved as Language) || 'en';
+  });
+  
+  const { speak, stop, speaking, voiceEnabled, toggleVoice } = useSpeech(language);
+
+  // Save language preference
+  useEffect(() => {
+    localStorage.setItem('tutorial_language', language);
+  }, [language]);
+
+  const handleLanguageChange = (newLang: Language) => {
+    stop(); // Stop any ongoing speech
+    setLanguage(newLang);
+    
+    // If tutorial is running, regenerate steps with new language
+    if (run && page === 'dashboard') {
+      const newSteps = getDashboardSteps(newLang);
+      setFilteredSteps(newSteps.filter(step => {
+        if (step.placement === 'center' || step.target === 'body') {
+          return true;
+        }
+        const target = document.querySelector(step.target as string);
+        if (!target) return false;
+        const style = window.getComputedStyle(target);
+        return style.display !== 'none' && style.visibility !== 'hidden';
+      }));
+    }
+  };
 
   // Filter steps based on visible elements
   useEffect(() => {
@@ -477,6 +615,13 @@ export default function TutorialProvider({ children, steps, page }: TutorialProv
           next: 'Next',
           skip: 'Skip Tutorial',
         }}
+      />
+      
+      {/* Language Selector - Always visible */}
+      <LanguageSelector
+        currentLanguage={language}
+        onLanguageChange={handleLanguageChange}
+        showDuringTutorial={run}
       />
       
       {/* Voice Toggle Button - Shows during tutorial */}

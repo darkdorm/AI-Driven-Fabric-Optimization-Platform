@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import TutorialProvider, { dashboardSteps } from "@/components/tutorial/TutorialProvider";
+import TutorialProvider, { getDashboardSteps } from "@/components/tutorial/TutorialProvider";
 import HelpButton from "@/components/tutorial/HelpButton";
 import { useAuth } from '@/contexts/AuthContext';
 import { getDashboardStats, getFabrics, getProductionRecords, getGarmentTemplates } from '@/db/api';
@@ -184,7 +184,7 @@ export default function DashboardEnhanced() {
     : 0;
 
   return (
-    <TutorialProvider steps={dashboardSteps} page="dashboard">
+    <TutorialProvider steps={getDashboardSteps()} page="dashboard">
     <div className="flex min-h-screen mesh-gradient">
       {/* Side Menu - Dress Models */}
       <div className="hidden xl:block w-80 border-r border-border frosted p-6 space-y-4 overflow-y-auto scroll-modern" data-tour="dress-models">
