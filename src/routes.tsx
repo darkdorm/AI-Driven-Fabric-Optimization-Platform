@@ -6,6 +6,7 @@ import ProductionTracking from './pages/ProductionTracking';
 import WeeklyReports from './pages/WeeklyReports';
 import AdminPanel from './pages/AdminPanel';
 import Login from './pages/Login';
+import VoiceDiagnostic from './components/tutorial/VoiceDiagnostic';
 import type { ReactNode } from 'react';
 
 interface RouteConfig {
@@ -50,6 +51,12 @@ const routes: RouteConfig[] = [
     name: 'Admin Panel',
     path: '/admin',
     element: <AdminPanel />
+  },
+  {
+    name: 'Voice Diagnostic',
+    path: '/voice-diagnostic',
+    element: <VoiceDiagnostic />,
+    visible: false
   },
   {
     name: 'Login',

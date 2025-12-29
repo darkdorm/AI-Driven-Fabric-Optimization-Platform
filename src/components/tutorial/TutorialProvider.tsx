@@ -34,27 +34,84 @@ const useSpeech = (language: Language = 'en') => {
     utterance.volume = 0.9;
     utterance.lang = getVoiceLang(language); // Set language
 
-    // Try to use a voice matching the selected language
-    const voices = window.speechSynthesis.getVoices();
-    const langCode = getVoiceLang(language);
-    
-    // Find voice matching language
-    const matchingVoice = voices.find(voice => 
-      voice.lang.startsWith(langCode.split('-')[0]) && 
-      (voice.name.includes('Female') || voice.name.includes('female'))
-    ) || voices.find(voice => 
-      voice.lang.startsWith(langCode.split('-')[0])
-    );
-    
-    if (matchingVoice) {
-      utterance.voice = matchingVoice;
+    // Wait for voices to load (important for Chrome)
+    const setVoiceAndSpeak = () => {
+      const voices = window.speechSynthesis.getVoices();
+      
+      if (voices.length === 0) {
+        // Voices not loaded yet, wait a bit
+        setTimeout(setVoiceAndSpeak, 100);
+        return;
+      }
+
+      const langCode = getVoiceLang(language);
+      console.log(`Looking for voice with language: ${langCode}`);
+      console.log('Available voices:', voices.map(v => `${v.name} (${v.lang})`));
+      
+      // Find voice matching language with multiple fallback strategies
+      let matchingVoice = null;
+      
+      // Strategy 1: Exact language match with female preference
+      matchingVoice = voices.find(voice => 
+        voice.lang === langCode && 
+        (voice.name.toLowerCase().includes('female') || 
+         voice.name.toLowerCase().includes('woman'))
+      );
+      
+      // Strategy 2: Language prefix match with female preference
+      if (!matchingVoice) {
+        matchingVoice = voices.find(voice => 
+          voice.lang.startsWith(langCode.split('-')[0]) && 
+          (voice.name.toLowerCase().includes('female') || 
+           voice.name.toLowerCase().includes('woman'))
+        );
+      }
+      
+      // Strategy 3: Exact language match (any gender)
+      if (!matchingVoice) {
+        matchingVoice = voices.find(voice => voice.lang === langCode);
+      }
+      
+      // Strategy 4: Language prefix match (any gender)
+      if (!matchingVoice) {
+        matchingVoice = voices.find(voice => 
+          voice.lang.startsWith(langCode.split('-')[0])
+        );
+      }
+      
+      // Strategy 5: For Tamil/Telugu, try common voice names
+      if (!matchingVoice && (language === 'ta' || language === 'te')) {
+        const langName = language === 'ta' ? 'tamil' : 'telugu';
+        matchingVoice = voices.find(voice => 
+          voice.name.toLowerCase().includes(langName) ||
+          voice.lang.toLowerCase().includes(langName)
+        );
+      }
+      
+      if (matchingVoice) {
+        utterance.voice = matchingVoice;
+        console.log(`Selected voice: ${matchingVoice.name} (${matchingVoice.lang})`);
+      } else {
+        console.warn(`No voice found for language: ${langCode}`);
+        console.warn('Speech will use default voice (may not pronounce correctly)');
+      }
+
+      utterance.onstart = () => setSpeaking(true);
+      utterance.onend = () => setSpeaking(false);
+      utterance.onerror = (error) => {
+        console.error('Speech synthesis error:', error);
+        setSpeaking(false);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    };
+
+    // Chrome needs voices to be loaded first
+    if (window.speechSynthesis.getVoices().length === 0) {
+      window.speechSynthesis.addEventListener('voiceschanged', setVoiceAndSpeak, { once: true });
+    } else {
+      setVoiceAndSpeak();
     }
-
-    utterance.onstart = () => setSpeaking(true);
-    utterance.onend = () => setSpeaking(false);
-    utterance.onerror = () => setSpeaking(false);
-
-    window.speechSynthesis.speak(utterance);
   };
 
   const stop = () => {

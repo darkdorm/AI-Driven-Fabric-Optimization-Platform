@@ -108,12 +108,21 @@ An intelligent web-based system designed for the fashion and tailoring industry 
 - Add finished products to sales inventory
 - Track metrics: fabric saved, cost reduction, sustainability impact\n- Generate production outcome reports
 
-### 3.11 Interactive Onboarding Tutorial System\n- Animated cartoon girl character guide that appears when new customers first log in
-- Multi-language support with language selection option:\n  - Tamil (தமிழ்)
+### 3.11 Interactive Onboarding Tutorial System
+- Animated cartoon girl character guide that appears when new customers first log in
+- Multi-language support with language selection option:
+  - Tamil (தமிழ்)
   - English
   - Telugu (తెలుగు)
   - Language switcher accessible at any point during tutorial
   - All tutorial content, speech bubbles, and instructions fully translated
+- Speech translation functionality:
+  - Real-time voice narration of tutorial content in selected language
+  - Text-to-speech conversion for all chat messages and instructions
+  - Audio playback synchronized with character animations and speech bubbles
+  - Voice output automatically switches when user changes language preference
+  - Mute/unmute toggle for audio control
+  - Natural-sounding voice synthesis for Tamil, English, and Telugu
 - Step-by-step interactive demonstration covering:\n  - Overview of all pages and navigation structure
   - How to add fabric inventory
   - How to record customer measurements
@@ -123,10 +132,10 @@ An intelligent web-based system designed for the fashion and tailoring industry 
 - Tutorial features:
   - Character moves across the screen pointing to relevant sections
   - Speech bubbles with clear explanations in selected language
-  - Interactive highlights on UI elements being explained
-  - 'Next' and 'Skip' options for user control (translated)
+  - Interactive highlights on UI elements being explained\n  - 'Next' and 'Skip' options for user control (translated)
   - Progress indicator showing tutorial completion status
-  - Option to replay tutorial anytime from settings menu\n  - Language preference saved for future sessions
+  - Option to replay tutorial anytime from settings menu
+  - Language preference saved for future sessions
 - Tutorial can be dismissed and accessed later through help icon
 
 ### 3.12 Waste Fabric Dress Documentation System
@@ -134,13 +143,13 @@ An intelligent web-based system designed for the fashion and tailoring industry 
 - Document includes:
   - Dress creation date and time
   - Dress type and design details
-  - List of waste fabric pieces used with:
-    - Original fabric type and color
+  - List of waste fabric pieces used with:\n    - Original fabric type and color
     - Quantity used from each waste piece
     - Source information (which original garment/inventory)
   - Customer measurement details (if applicable)
   - Before photos: images of individual waste fabric pieces used
-  - After photos: images of completed dress from multiple angles\n  - Total fabric saved and sustainability impact metrics
+  - After photos: images of completed dress from multiple angles
+  - Total fabric saved and sustainability impact metrics
   - Cost savings calculation
   - Designer notes and special techniques used
 - Photo capture functionality:
@@ -148,7 +157,9 @@ An intelligent web-based system designed for the fashion and tailoring industry 
   - Upload finished dress photos after completion
   - Support for multiple image uploads per document
 - Document storage and retrieval:
-  - Searchable archive of all waste fabric dress documents\n  - Filter by date, dress type, fabric type, or customer\n  - Export options (PDF, print-friendly format)
+  - Searchable archive of all waste fabric dress documents
+  - Filter by date, dress type, fabric type, or customer
+  - Export options (PDF, print-friendly format)
 - Document sharing:
   - Generate shareable link for customer viewing
   - Social media ready format for showcasing sustainable practices
@@ -171,10 +182,12 @@ An intelligent web-based system designed for the fashion and tailoring industry 
 - Bootstrap or Tailwind CSS for responsive design
 - Animation libraries for cartoon character guide (e.g., Lottie, Anime.js)
 - i18n library for multi-language support (e.g., i18next, react-intl)
+- Web Speech API or third-party text-to-speech service for voice narration
 
 ### 4.2 Backend Technologies
 - Python with Flask or Django framework
 - Image processing libraries for photo handling\n- Translation management system for Tamil, English, and Telugu content
+- Text-to-speech API integration (e.g., Google Cloud Text-to-Speech, Amazon Polly)
 
 ### 4.3 Database
 - MySQL or PostgreSQL for data storage
@@ -185,19 +198,15 @@ An intelligent web-based system designed for the fashion and tailoring industry 
 - Python libraries: NumPy, Pandas
 - Rule-based logic for fabric optimization
 - Optional: Machine Learning algorithms for future enhancements
-
-## 5. Target Users
-- Tailoring centers and workshops
+\n## 5. Target Users\n- Tailoring centers and workshops
 - Fashion boutiques
 - Apparel manufacturing units
 - Fashion training institutes
 - Sustainable fashion startups
 
 ## 6. Design Style
-- Color scheme: Elegant gradient combinations featuring soft rose pink, lavender purple, mint green, and coral tones with pearl white backgrounds; accent colors include gold and champagne for premium feel
-- Layout: Modern dashboard with flowing card-based sections featuring subtle parallax scrolling effects; floating sidebar navigation with animated dress model gallery; main dashboard with dynamic fabric status visualizations and celebratory animation effects when goals are achieved
-- Visual elements: Delicate floral patterns as decorative accents; smooth fade-in animations for data cards; fabric swatches displayed with realistic texture previews and gentle hover zoom effects; dress model images with elegant frame borders and soft shadow depth; animated progress rings for fabric usage with color-changing gradients; sparkle effects on achievement badges; flowing ribbon animations for status indicators; illustrated fashion icons with hand-drawn aesthetic
-- Cartoon guide character: Friendly animated girl character with fashion-forward styling, smooth movement animations, expressive gestures, and warm personality that matches the app's elegant aesthetic
+- Color scheme: Elegant gradient combinations featuring soft rose pink, lavender purple, mint green, and coral tones with pearl white backgrounds; accent colors include gold and champagne for premium feel\n- Layout: Modern dashboard with flowing card-based sections featuring subtle parallax scrolling effects; floating sidebar navigation with animated dress model gallery; main dashboard with dynamic fabric status visualizations and celebratory animation effects when goals are achieved\n- Visual elements: Delicate floral patterns as decorative accents; smooth fade-in animations for data cards; fabric swatches displayed with realistic texture previews and gentle hover zoom effects; dress model images with elegant frame borders and soft shadow depth; animated progress rings for fabric usage with color-changing gradients; sparkle effects on achievement badges; flowing ribbon animations for status indicators; illustrated fashion icons with hand-drawn aesthetic
+- Cartoon guide character: Friendly animated girl character with fashion-forward styling, smooth movement animations, expressive gestures, and warm personality that matches the app's elegant aesthetic; synchronized lip movements during speech narration
 - Typography: Elegant serif fonts for headings paired with clean sans-serif for data, ensuring both beauty and readability; font support for Tamil and Telugu scripts
-- Interactive components: Smooth page transitions with fade and slide effects; fabric cards with flip animations revealing detailed information; dress images with gentle bounce effect on hover; real-time status badges with pulsing glow animations; confetti animation when fabric becomes sufficient for a dress model; smooth color transitions for inventory updates; elegant modal pop-ups with slide-down entrance; floating action buttons with ripple effects; animated measurement input forms with visual feedback; micro-interactions throughout including button press animations, loading spinners with fashion-themed designs, and success celebrations with animated checkmarks and sparkles
+- Interactive components: Smooth page transitions with fade and slide effects; fabric cards with flip animations revealing detailed information; dress images with gentle bounce effect on hover; real-time status badges with pulsing glow animations; confetti animation when fabric becomes sufficient for a dress model; smooth color transitions for inventory updates; elegant modal pop-ups with slide-down entrance; floating action buttons with ripple effects; animated measurement input forms with visual feedback; micro-interactions throughout including button press animations, loading spinners with fashion-themed designs, and success celebrations with animated checkmarks and sparkles; audio control buttons with wave animation during playback
 - Documentation templates: Clean, professional layout with image galleries, elegant typography, and print-optimized formatting for waste fabric dress documents
