@@ -51,7 +51,7 @@ const dressModels: DressModelRequirement[] = [
     name: 'Blouse', 
     requiredMeters: 0.8, 
     minWidth: 0.9,
-    imageUrl: 'https://miaoda-site-img.s3cdn.medo.dev/images/76469139-fa6a-4adc-b46d-581d18a26b30.jpg'
+    imageUrl: 'https://miaoda-site-img.s3cdn.medo.dev/images/c5b4100c-0ad0-450b-9eba-28ba655a2fe3.jpg'
   },
   { 
     name: 'Kids Dress (2-4 yrs)', 
